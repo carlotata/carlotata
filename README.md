@@ -77,8 +77,7 @@ status         : OPERATIONAL
 ### `// 03. TELEMETRY`
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=carlotata&show_icons=true&hide_border=true&bg_color=00000000&title_color=00E5FF&text_color=8b949e&icon_color=00E5FF" height="150" alt="GitHub Stats" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=carlotata&layout=compact&hide_border=true&bg_color=00000000&title_color=00E5FF&text_color=8b949e" height="150" alt="Top Languages" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=carlotata&theme=transparent&hide_border=true&ring=00E5FF&fire=00E5FF&currStreakLabel=00E5FF&sideLabels=8b949e&currStreakNum=00E5FF&sideNums=c9d1d9&dates=8b949e" alt="GitHub Streak Telemetry" />
 </div>
 
 ---

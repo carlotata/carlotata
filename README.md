@@ -5,7 +5,7 @@
 <br />
 
 <div align="center">
-  <img src="./assets/terminal.svg" alt="About Carl Aviso" width="100%" />
+  <img src="./assets/terminal-boot.svg" alt="About Carl Aviso" width="100%" />
 </div>
 
 <br />

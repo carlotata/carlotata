@@ -4,31 +4,6 @@
 
 <br />
 
-<table width="100%">
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/carlotata/AIssistant"><b>AIssistant</b></a> &nbsp;<code>TypeScript</code><br />
-      <sub>Context-aware AI assistant for daily workflows.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/carlotata/photo_story_automate"><b>photo_story_automate</b></a> &nbsp;<code>Python</code><br />
-      <sub>Automated photo-to-story pipeline with SFX &amp; captions.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/johnpaulpatigas/liveness"><b>liveness</b></a> &nbsp;<code>JavaScript</code><br />
-      <sub>Real-time browser liveness detection module.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/LourdenB15/attendance-app"><b>attendance-app</b></a> &nbsp;<code>Web App</code><br />
-      <sub>Collaborative attendance tracking application.</sub>
-    </td>
-  </tr>
-</table>
-
-<br />
-
 <div align="center">
   <img src="https://skillicons.dev/icons?i=ts,js,py,vue,nodejs,cs,php&theme=dark" alt="Tech Stack" />
 </div>

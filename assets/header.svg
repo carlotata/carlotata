@@ -1,0 +1,31 @@
+<svg width="900" height="160" viewBox="0 0 900 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="softLight" cx="450" cy="0" r="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nameGrad" x1="450" y1="52" x2="450" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#B1BAC4"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .name {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "SF Pro Display", Helvetica, Arial, sans-serif;
+      font-size: 46px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .role {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      fill: #8B949E;
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="899" height="159" rx="12" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+  <rect x="1" y="1" width="898" height="158" rx="11.5" fill="url(#softLight)"/>
+  <text x="450" y="88" text-anchor="middle" class="name" fill="url(#nameGrad)">Carl Aviso</text>
+  <text x="450" y="118" text-anchor="middle" class="role">Software Developer</text>
+</svg>

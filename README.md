@@ -5,7 +5,7 @@
 <br />
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,py,vue,nodejs,cs,php&theme=dark" alt="Tech Stack" />
+  <img src="https://skillicons.dev/icons?i=html,js,ts,py,vue,cs,php&theme=dark" alt="Tech Stack" />
 </div>
 
 <br />

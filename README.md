@@ -1,10 +1,13 @@
 <div align="center">
 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,60:003b4d,100:00E5FF&height=190&section=header&text=CARL%20AVISO&fontSize=44&fontColor=ffffff&fontAlignY=38&desc=UNIT%20%2F%2F%20CARLOTATA%20%E2%80%94%20AI%2C%20WEB%20%26%20AUTOMATION%20SYSTEMS&descAlignY=62&descSize=15&animation=fadeIn" width="100%" alt="Header Banner" />
+
 <a href="https://github.com/carlotata">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=24&duration=3200&pause=1000&color=00E5FF&center=true&vCenter=true&width=640&lines=%3E+UNIT%3A+CARL+AVISO+%2F%2F+CARLOTATA;%3E+STATUS%3A+ONLINE+%5BBUILD_MODE%3A+ACTIVE%5D;%3E+DIRECTIVE%3A+WEB+APPS+%2B+AI+%2B+AUTOMATION" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=3200&pause=1000&color=00E5FF&center=true&vCenter=true&width=640&lines=%3E+BOOT_SEQ%3A+ONLINE+%5BBUILD_MODE%3A+ACTIVE%5D;%3E+DIRECTIVE%3A+WEB+APPS+%2B+AI+%2B+LIVE+ENGINES;%3E+STATUS%3A+21+MODULES+DEPLOYED" alt="Typing SVG" />
 </a>
 
 <p>
+  <img src="https://komarev.com/ghpvc/?username=carlotata&label=TELEMETRY_VIEWS&color=00E5FF&style=flat-square" alt="Profile Views" />
   <img src="https://img.shields.io/badge/SYSTEM-ONLINE-00E5FF?style=flat-square&labelColor=0d1117" alt="System Online" />
   <img src="https://img.shields.io/badge/UNIT-CARLOTATA-1f6feb?style=flat-square&labelColor=0d1117" alt="Unit" />
   <img src="https://img.shields.io/badge/MODULES-21_ACTIVE-238636?style=flat-square&labelColor=0d1117" alt="Modules" />
@@ -15,7 +18,7 @@
 ---
 
 ```yaml
-# SYSTEM_SPEC // v2.0
+# SYSTEM_SPEC // v3.0
 unit_id        : carlotata
 operator       : Carl Aviso
 core_directive : "Build web applications, AI tools, interactive live games, and creative automation."
@@ -27,7 +30,7 @@ status         : OPERATIONAL
 
 ### `// 01. HARDWARE & SOFTWARE STACK`
 
-<p align="left">
+<p align="center">
   <img src="https://skillicons.dev/icons?i=ts,js,py,vue,cs,php,html,css,nodejs,git,github,vscode&perline=12" alt="Tech Stack" />
 </p>
 
@@ -80,8 +83,14 @@ status         : OPERATIONAL
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=carlotata&theme=transparent&hide_border=true&ring=00E5FF&fire=00E5FF&currStreakLabel=00E5FF&sideLabels=8b949e&currStreakNum=00E5FF&sideNums=c9d1d9&dates=8b949e" alt="GitHub Streak Telemetry" />
 </div>
 
----
+<br/>
 
 <div align="center">
-  <sub><code>EOF // TRANSMISSION COMPLETE</code></sub>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/carlotata/carlotata/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/carlotata/carlotata/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/carlotata/carlotata/output/github-contribution-grid-snake-dark.svg" />
+  </picture>
 </div>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00E5FF,40:003b4d,100:0d1117&height=100&section=footer" width="100%" alt="Footer Banner" />

@@ -1,0 +1,135 @@
+<svg width="900" height="334" viewBox="0 0 900 334" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="winClip"><rect x="10" y="76" width="880" height="180" rx="12"/></clipPath>
+    <clipPath id="clipP1"><rect x="174" y="14" width="0" height="36" class="m-p1"/></clipPath>
+    <clipPath id="clipP2"><rect x="174" y="14" width="0" height="36" class="m-p2"/></clipPath>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Prompt 1: whoami --info (0.15s..1.25s) */
+    .g-p1 { animation: hideP1 0.01s linear 1.35s forwards; }
+    @keyframes hideP1 { to { opacity: 0; } }
+    .m-p1 { animation: typeP1 1.05s steps(13, end) 0.15s forwards; }
+    @keyframes typeP1 { from { width: 0px; } to { width: 112px; } }
+    .k-p1 { animation: caretP1 1.05s linear 0.15s forwards, hideP1 0.01s linear 1.35s forwards; }
+    @keyframes caretP1 { from { transform: translateX(174px); } to { transform: translateX(286px); } }
+
+    /* Prompt 2: whoami --stack (2.05s..3.15s) */
+    .g-p2 { opacity: 0; animation: showP2 0.01s linear 2.05s forwards, hideP2 0.01s linear 3.25s forwards; }
+    @keyframes showP2 { to { opacity: 1; } }
+    @keyframes hideP2 { to { opacity: 0; } }
+    .m-p2 { animation: typeP2 1.05s steps(14, end) 2.05s forwards; }
+    @keyframes typeP2 { from { width: 0px; } to { width: 120px; } }
+    .k-p2 { opacity: 0; animation: showP2 0.01s linear 2.05s forwards, caretP2 1.05s linear 2.05s forwards, hideP2 0.01s linear 3.25s forwards; }
+    @keyframes caretP2 { from { transform: translateX(174px); } to { transform: translateX(294px); } }
+
+    /* Settled header text inside prompt bar (3.55s+) */
+    .g-idle { opacity: 0; animation: showIdle 0.3s ease-out 3.55s forwards; }
+    @keyframes showIdle { to { opacity: 1; } }
+
+    .blink { animation: blinkCur 0.9s steps(1, end) infinite; }
+    @keyframes blinkCur { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+
+    /* Send button flashes on submit (1.28s and 3.18s) */
+    .send-btn {
+      animation:
+        sendFlash 0.32s ease-out 1.25s 1,
+        sendFlash 0.32s ease-out 3.15s 1;
+    }
+    @keyframes sendFlash {
+      0%   { fill: #21262D; }
+      40%  { fill: #58A6FF; }
+      100% { fill: #21262D; }
+    }
+
+    /* Frame-perfect pop-ins on the exact same CSS clock */
+    .term-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.38s both;
+    }
+    .stack-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 3.28s both;
+    }
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0px); }
+    }
+
+    .r1 { animation: linePop 0.25s ease-out 1.52s both; }
+    .r2 { animation: linePop 0.25s ease-out 1.59s both; }
+    .r3 { animation: linePop 0.25s ease-out 1.66s both; }
+    .r4 { animation: linePop 0.25s ease-out 1.73s both; }
+    @keyframes linePop {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0px); }
+    }
+
+    .dot { animation: pulse 2.2s ease-in-out 1.9s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  </style>
+
+  <!-- 1. Floating ChatGPT/Claude-style Command Input Pill -->
+  <rect x="150" y="8" width="600" height="48" rx="24" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+
+  <g class="g-p1">
+    <g clip-path="url(#clipP1)">
+      <text x="174" y="37" class="mono" font-size="14" fill="#F0F6FC">whoami --info</text>
+    </g>
+  </g>
+  <rect x="0" y="23" width="2" height="18" rx="1" fill="#58A6FF" class="k-p1"/>
+
+  <g class="g-p2">
+    <g clip-path="url(#clipP2)">
+      <text x="174" y="37" class="mono" font-size="14" fill="#F0F6FC">whoami --stack</text>
+    </g>
+  </g>
+  <rect x="0" y="23" width="2" height="18" rx="1" fill="#58A6FF" class="k-p2"/>
+
+  <g class="g-idle">
+    <rect x="174" y="23" width="2" height="18" rx="1" fill="#58A6FF" class="blink"/>
+    <text x="186" y="37" class="sans" font-size="14" font-weight="500" fill="#E6EDF3">Carl Aviso <tspan font-weight="400" fill="#8B949E">· Student &amp; Builder</tspan></text>
+  </g>
+
+  <circle cx="726" cy="32" r="16" fill="#21262D" class="send-btn"/>
+  <path d="M726 39 V25 M721 30 L726 25 L731 30" stroke="#F0F6FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 2. Original macOS Terminal Card (pops in at 1.38s) -->
+  <g class="term-pop">
+    <g clip-path="url(#winClip)">
+      <rect x="10" y="76" width="880" height="180" fill="#0D1117"/>
+      <rect x="10" y="76" width="880" height="34" fill="#161B22"/>
+      <line x1="10" y1="110" x2="890" y2="110" stroke="#21262D" stroke-width="1"/>
+    </g>
+    <rect x="10.5" y="76.5" width="879" height="179" rx="12" stroke="#21262D" stroke-width="1"/>
+    <circle cx="30" cy="93" r="5.5" fill="#FF5F56"/>
+    <circle cx="48" cy="93" r="5.5" fill="#FFBD2E"/>
+    <circle cx="66" cy="93" r="5.5" fill="#27C93F"/>
+    <text x="450" y="97" text-anchor="middle" class="sans" font-size="12" font-weight="500" fill="#8B949E">carlotata — zsh</text>
+
+    <text x="38" y="140" class="mono" font-size="13.5"><tspan fill="#58A6FF" font-weight="600">~</tspan> <tspan fill="#F0F6FC" font-weight="500">whoami --info</tspan></text>
+    <g class="r1"><text x="38" y="168" class="mono" font-size="13.5"><tspan fill="#8B949E">role      </tspan><tspan fill="#E6EDF3">Student · Builder</tspan></text></g>
+    <g class="r2"><text x="38" y="191" class="mono" font-size="13.5"><tspan fill="#8B949E">focus     </tspan><tspan fill="#E6EDF3">AI tools, automation &amp; interactive web apps</tspan></text></g>
+    <g class="r3"><text x="38" y="214" class="mono" font-size="13.5"><tspan fill="#8B949E">approach  </tspan><tspan fill="#E6EDF3">Learning by shipping real projects</tspan></text></g>
+    <g class="r4">
+      <circle cx="124" cy="232" r="3.5" fill="#3FB950" class="dot"/>
+      <text x="38" y="237" class="mono" font-size="13.5" fill="#8B949E">status    </text>
+      <text x="136" y="237" class="mono" font-size="13.5" fill="#E6EDF3">Open to collaborating &amp; learning</text>
+    </g>
+  </g>
+
+  <!-- 3. Tech Stack Row (pops in at 3.28s) -->
+  <g class="stack-pop" transform="translate(154, 282)">
+    <rect x="0"   y="0" width="70" height="32" rx="8" fill="#161B22" stroke="#30363D"/><circle cx="16" cy="16" r="4" fill="#E34F26"/><text x="27" y="20" class="mono" font-size="12.5" fill="#E6EDF3">HTML</text>
+    <rect x="80"  y="0" width="106" height="32" rx="8" fill="#161B22" stroke="#30363D"/><circle cx="96" cy="16" r="4" fill="#F7DF1E"/><text x="107" y="20" class="mono" font-size="12.5" fill="#E6EDF3">JavaScript</text>
+    <rect x="196" y="0" width="106" height="32" rx="8" fill="#161B22" stroke="#30363D"/><circle cx="212" cy="16" r="4" fill="#3178C6"/><text x="223" y="20" class="mono" font-size="12.5" fill="#E6EDF3">TypeScript</text>
+    <rect x="312" y="0" width="84" height="32" rx="8" fill="#161B22" stroke="#30363D"/><circle cx="328" cy="16" r="4" fill="#3776AB"/><text x="339" y="20" class="mono" font-size="12.5" fill="#E6EDF3">Python</text>
+    <rect x="406" y="0" width="62" height="32" rx="8" fill="#161B22" stroke="#30363D"/><circle cx="422" cy="16" r="4" fill="#4FC08D"/><text x="433" y="20" class="mono" font-size="12.5" fill="#E6EDF3">Vue</text>
+    <rect x="478" y="0" width="52" height="32" rx="8" fill="#161B22" stroke="#30363D"/><circle cx="494" cy="16" r="4" fill="#953CAD"/><text x="505" y="20" class="mono" font-size="12.5" fill="#E6EDF3">C#</text>
+    <rect x="540" y="0" width="62" height="32" rx="8" fill="#161B22" stroke="#30363D"/><circle cx="556" cy="16" r="4" fill="#777BB4"/><text x="567" y="20" class="mono" font-size="12.5" fill="#E6EDF3">PHP</text>
+  </g>
+</svg>

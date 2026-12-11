@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/chat-profile-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/chat-profile-light.svg" />
-    <img src="./assets/chat-profile-dark.svg" alt="Carl Aviso — Interactive Profile" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-canvas-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-canvas-light.svg" />
+    <img src="./assets/profile-canvas-dark.svg" alt="Carl Aviso — Student & Builder" width="100%" />
   </picture>
 </div>
 

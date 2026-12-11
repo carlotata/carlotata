@@ -101,16 +101,17 @@
     .b-c3 {
       opacity: 0;
       animation:
-        stackMid   0.35s cubic-bezier(0.22,1,0.36,1) 6.10s forwards,
-        settleDown 0.35s cubic-bezier(0.22,1,0.36,1) 7.02s forwards,
+        stackMid    0.35s cubic-bezier(0.22,1,0.36,1) 6.10s forwards,
+        settleDown  0.35s cubic-bezier(0.22,1,0.36,1) 7.02s forwards,
         liftFromBot 0.35s cubic-bezier(0.22,1,0.36,1) 9.40s forwards,
-        shiftOut   0.35s cubic-bezier(0.22,1,0.36,1) 13.47s forwards;
+        shiftOutTop 0.35s cubic-bezier(0.22,1,0.36,1) 13.47s forwards;
     }
     @keyframes stackMid    { from { opacity: 0; transform: translateY(72px); } to { opacity: 1; transform: translateY(52px); } }
     @keyframes settleDown  { from { transform: translateY(52px); } to { transform: translateY(96px); } }
     @keyframes liftFromBot { from { transform: translateY(96px); } to { transform: translateY(8px); } }
     @keyframes settleMid   { from { transform: translateY(8px); } to { transform: translateY(52px); } }
     @keyframes shiftOut    { from { opacity: 1; transform: translateY(52px); } to { opacity: 0; transform: translateY(-36px); } }
+    @keyframes shiftOutTop { from { opacity: 1; transform: translateY(8px); } to { opacity: 0; transform: translateY(-36px); } }
 
     .q1 { opacity: 0; animation: showQ1 8s cubic-bezier(0.22,1,0.36,1) 7.55s infinite; }
     @keyframes showQ1 {

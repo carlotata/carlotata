@@ -1,0 +1,84 @@
+<svg width="900" height="196" viewBox="0 0 900 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="winClip">
+      <rect x="10" y="8" width="880" height="180" rx="12"/>
+    </clipPath>
+  </defs>
+  <style>
+    .title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      fill: #8B949E;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 13.5px;
+    }
+    .prompt { fill: #58A6FF; font-weight: 600; }
+    .cmd { fill: #F0F6FC; font-weight: 500; }
+    .key { fill: #8B949E; }
+    .val { fill: #E6EDF3; }
+
+    /* One-shot springy pop-in right as whoami --info finishes (1.45s) */
+    .window-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+      animation: popIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) 1.45s forwards;
+    }
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0px); }
+    }
+
+    /* Subtle staggered line pops inside the window */
+    .r1 { opacity: 0; animation: linePop 0.28s ease-out 1.62s forwards; }
+    .r2 { opacity: 0; animation: linePop 0.28s ease-out 1.70s forwards; }
+    .r3 { opacity: 0; animation: linePop 0.28s ease-out 1.78s forwards; }
+    .r4 { opacity: 0; animation: linePop 0.28s ease-out 1.86s forwards; }
+    @keyframes linePop {
+      from { opacity: 0; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0px); }
+    }
+
+    .dot { animation: pulse 2.4s ease-in-out 2.0s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  </style>
+
+  <g class="window-pop">
+    <g clip-path="url(#winClip)">
+      <rect x="10" y="8" width="880" height="180" fill="#0D1117"/>
+      <rect x="10" y="8" width="880" height="34" fill="#161B22"/>
+      <line x1="10" y1="42" x2="890" y2="42" stroke="#21262D" stroke-width="1"/>
+    </g>
+
+    <rect x="10.5" y="8.5" width="879" height="179" rx="12" stroke="#21262D" stroke-width="1"/>
+
+    <!-- Traffic light controls -->
+    <circle cx="30" cy="25" r="5.5" fill="#FF5F56"/>
+    <circle cx="48" cy="25" r="5.5" fill="#FFBD2E"/>
+    <circle cx="66" cy="25" r="5.5" fill="#27C93F"/>
+    <text x="450" y="29" text-anchor="middle" class="title">carlotata — zsh</text>
+
+    <!-- Command header -->
+    <text x="38" y="72" class="mono"><tspan class="prompt">~</tspan> <tspan class="cmd">whoami --info</tspan></text>
+
+    <!-- Staggered info rows -->
+    <g class="r1">
+      <text x="38" y="100" class="mono"><tspan class="key">role      </tspan><tspan class="val">Student · Builder</tspan></text>
+    </g>
+    <g class="r2">
+      <text x="38" y="123" class="mono"><tspan class="key">focus     </tspan><tspan class="val">AI tools, automation &amp; interactive web apps</tspan></text>
+    </g>
+    <g class="r3">
+      <text x="38" y="146" class="mono"><tspan class="key">approach  </tspan><tspan class="val">Learning by shipping real projects</tspan></text>
+    </g>
+    <g class="r4">
+      <circle cx="124" cy="164" r="3.5" fill="#3FB950" class="dot"/>
+      <text x="38" y="169" class="mono"><tspan class="key">status    </tspan></text>
+      <text x="136" y="169" class="mono val">Open to collaborating &amp; learning</text>
+    </g>
+  </g>
+</svg>

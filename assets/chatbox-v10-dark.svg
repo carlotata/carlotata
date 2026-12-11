@@ -14,39 +14,41 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-size: 16.5px;
       font-weight: 500;
-      fill: #1F2328;
+      fill: #F0F6FC;
     }
     .cmd-txt {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-size: 16.5px;
       font-weight: 500;
-      fill: #0969DA;
+      fill: #58A6FF;
     }
-    .caret { fill: #0969DA; animation: blink 0.8s steps(1, end) infinite; }
+    .caret { fill: #58A6FF; animation: blink 0.8s steps(1, end) infinite; }
     @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 
+    /* Single-keyframe send button flash for all 3 intro commands (6.50s) */
     .send-intro { animation: sendIntroFlow 6.50s ease-out 0s forwards; }
     @keyframes sendIntroFlow {
-      0%, 16.5%   { fill: #D0D7DE; }
-      18%, 20.5%  { fill: #0969DA; }
-      22.5%, 55%  { fill: #D0D7DE; }
-      56.5%, 59%  { fill: #0969DA; }
-      61%, 93.5%  { fill: #D0D7DE; }
-      95%, 97.5%  { fill: #0969DA; }
-      100%        { fill: #D0D7DE; }
+      0%, 16.5%   { fill: #21262D; }
+      18%, 20.5%  { fill: #58A6FF; }
+      22.5%, 55%  { fill: #21262D; }
+      56.5%, 59%  { fill: #58A6FF; }
+      61%, 93.5%  { fill: #21262D; }
+      95%, 97.5%  { fill: #58A6FF; }
+      100%        { fill: #21262D; }
     }
     .send-loop {
       opacity: 0;
       animation: showLoop 0.01s linear 7.55s forwards, loopFlash 8s linear 7.55s infinite;
     }
     @keyframes loopFlash {
-      0%, 22%   { fill: #D0D7DE; }
-      24%, 27%  { fill: #0969DA; }
-      30%, 72%  { fill: #D0D7DE; }
-      74%, 77%  { fill: #0969DA; }
-      80%, 100% { fill: #D0D7DE; }
+      0%, 22%   { fill: #21262D; }
+      24%, 27%  { fill: #58A6FF; }
+      30%, 72%  { fill: #21262D; }
+      74%, 77%  { fill: #58A6FF; }
+      80%, 100% { fill: #21262D; }
     }
 
+    /* 1. Intro commands (instant clear on send) */
     .g-c1 { animation: clearIntro 1.10s steps(1, end) 0s forwards; }
     .m-c1 { animation: typeC1 1.0s steps(13, end) 0s forwards; }
     .k-c1 { animation: caretC1 1.0s steps(13, end) 0s forwards; }
@@ -66,6 +68,7 @@
     @keyframes typeC3  { from { width: 0px; } to { width: 168px; } }
     @keyframes caretC3 { from { transform: translateX(28px); } to { transform: translateX(197px); } }
 
+    /* 2. Conversational Loop (8s cycle starting at 7.55s) */
     .g-loop { opacity: 0; animation: showLoop 0.01s linear 7.55s forwards; }
     @keyframes showLoop { to { opacity: 1; } }
 
@@ -83,6 +86,7 @@
     .k-l2 { animation: caretL2 8s steps(16, end) 7.55s infinite; }
     @keyframes caretL2 { 0%, 50% { transform: translateX(28px); } 72%, 74% { transform: translateX(191px); } 74.01%, 100% { transform: translateX(28px); } }
 
+    /* 3. Single-keyframe strictly monotonic upward intro bubbles (unified 8 / 52 / 96 grid, zero crossings) */
     .b-c1 { opacity: 0; animation: flowC1 6.45s cubic-bezier(0.22,1,0.36,1) 0s forwards; }
     @keyframes flowC1 {
       0%, 17.0%    { opacity: 0; transform: translateY(68px); }
@@ -105,6 +109,7 @@
       100%         { opacity: 0; transform: translateY(-36px); }
     }
 
+    /* Single-keyframe intro thinking bubble (1.12..2.02s, 3.62..4.52s, 6.12..7.02s) */
     .tc-intro { opacity: 0; animation: tcIntroFlow 7.05s ease-out 0s forwards; }
     @keyframes tcIntroFlow {
       0%, 15.8%    { opacity: 0; transform: translateY(6px); }
@@ -116,6 +121,15 @@
       100%         { opacity: 0; transform: translateY(0px); }
     }
 
+    /* Quiet status pills replacing thinking dots at y=96 (2.02..3.55s, 4.52..6.05s, 7.02..9.35s) */
+    .st1 { opacity: 0; animation: showSt1 3.60s ease-out 0s forwards; }
+    @keyframes showSt1 { 0%, 55.5% { opacity: 0; transform: translateY(6px); } 60%, 96% { opacity: 1; transform: translateY(0px); } 100% { opacity: 0; transform: translateY(-20px); } }
+    .st2 { opacity: 0; animation: showSt2 6.10s ease-out 0s forwards; }
+    @keyframes showSt2 { 0%, 73.8% { opacity: 0; transform: translateY(6px); } 77%, 97% { opacity: 1; transform: translateY(0px); } 100% { opacity: 0; transform: translateY(-20px); } }
+    .st3 { opacity: 0; animation: showSt3 9.40s ease-out 0s forwards; }
+    @keyframes showSt3 { 0%, 74.5% { opacity: 0; transform: translateY(6px); } 77%, 97% { opacity: 1; transform: translateY(0px); } 100% { opacity: 0; transform: translateY(-20px); } }
+
+    /* 4. Conversational Q, Thinking, and A (aligned to unified y=52 and y=96 grid) */
     .q1 { opacity: 0; animation: showQ1 8s cubic-bezier(0.22,1,0.36,1) 7.55s infinite; }
     @keyframes showQ1 {
       0%, 23%   { opacity: 0; transform: translateY(16px); }
@@ -166,60 +180,76 @@
     }
   </style>
 
+  <!-- Chat History Feed -->
   <g clip-path="url(#feedClip)">
     <g class="b-c1">
-      <rect x="406" y="0" width="146" height="36" rx="18" fill="#0969DA"/>
+      <rect x="406" y="0" width="146" height="36" rx="18" fill="#1F6FEB"/>
       <text x="479" y="23" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">whoami --info</text>
     </g>
     <g class="b-c2">
-      <rect x="396" y="0" width="156" height="36" rx="18" fill="#0969DA"/>
+      <rect x="396" y="0" width="156" height="36" rx="18" fill="#1F6FEB"/>
       <text x="474" y="23" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">whoami --stack</text>
     </g>
     <g class="b-c3">
-      <rect x="382" y="0" width="170" height="36" rx="18" fill="#0969DA"/>
+      <rect x="382" y="0" width="170" height="36" rx="18" fill="#1F6FEB"/>
       <text x="467" y="23" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">whoami --contrib</text>
     </g>
     <g class="tc-intro">
-      <rect x="8" y="96" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-      <circle cx="27" cy="114" r="3" fill="#656D76" class="td1"/>
-      <circle cx="41" cy="114" r="3" fill="#656D76" class="td2"/>
-      <circle cx="55" cy="114" r="3" fill="#656D76" class="td3"/>
+      <rect x="8" y="96" width="66" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <circle cx="27" cy="114" r="3" fill="#8B949E" class="td1"/>
+      <circle cx="41" cy="114" r="3" fill="#8B949E" class="td2"/>
+      <circle cx="55" cy="114" r="3" fill="#8B949E" class="td3"/>
+    </g>
+    <g class="st1">
+      <rect x="8" y="96" width="124" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <text x="24" y="119" class="sans" font-size="13" font-weight="500" fill="#3FB950">✓ <tspan fill="#8B949E">Info loaded</tspan></text>
+    </g>
+    <g class="st2">
+      <rect x="8" y="96" width="134" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <text x="24" y="119" class="sans" font-size="13" font-weight="500" fill="#3FB950">✓ <tspan fill="#8B949E">Stack loaded</tspan></text>
+    </g>
+    <g class="st3">
+      <rect x="8" y="96" width="184" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <text x="24" y="119" class="sans" font-size="13" font-weight="500" fill="#3FB950">✓ <tspan fill="#8B949E">Contributions loaded</tspan></text>
     </g>
 
+    <!-- QA Pair 1 -->
     <g class="q1">
-      <rect x="364" y="52" width="188" height="36" rx="18" fill="#0969DA"/>
+      <rect x="364" y="52" width="188" height="36" rx="18" fill="#1F6FEB"/>
       <text x="458" y="75" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">Who owns this profile?</text>
     </g>
     <g class="t1">
-      <rect x="8" y="96" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-      <circle cx="27" cy="114" r="3" fill="#656D76" class="td1"/>
-      <circle cx="41" cy="114" r="3" fill="#656D76" class="td2"/>
-      <circle cx="55" cy="114" r="3" fill="#656D76" class="td3"/>
+      <rect x="8" y="96" width="66" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <circle cx="27" cy="114" r="3" fill="#8B949E" class="td1"/>
+      <circle cx="41" cy="114" r="3" fill="#8B949E" class="td2"/>
+      <circle cx="55" cy="114" r="3" fill="#8B949E" class="td3"/>
     </g>
     <g class="a1">
-      <rect x="8" y="96" width="234" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-      <text x="26" y="119" class="sans" font-size="13.5" font-weight="500" fill="#1F2328">This is <tspan fill="#0969DA">Carl Aviso</tspan>'s profile.</text>
+      <rect x="8" y="96" width="234" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <text x="26" y="119" class="sans" font-size="13.5" font-weight="500" fill="#F0F6FC">This is <tspan fill="#58A6FF">Carl Aviso</tspan>'s profile.</text>
     </g>
 
+    <!-- QA Pair 2 -->
     <g class="qa2-gate">
       <g class="q2">
-        <rect x="404" y="52" width="148" height="36" rx="18" fill="#0969DA"/>
+        <rect x="404" y="52" width="148" height="36" rx="18" fill="#1F6FEB"/>
         <text x="478" y="75" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">What does he do?</text>
       </g>
       <g class="t2">
-        <rect x="8" y="96" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <circle cx="27" cy="114" r="3" fill="#656D76" class="td1"/>
-        <circle cx="41" cy="114" r="3" fill="#656D76" class="td2"/>
-        <circle cx="55" cy="114" r="3" fill="#656D76" class="td3"/>
+        <rect x="8" y="96" width="66" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+        <circle cx="27" cy="114" r="3" fill="#8B949E" class="td1"/>
+        <circle cx="41" cy="114" r="3" fill="#8B949E" class="td2"/>
+        <circle cx="55" cy="114" r="3" fill="#8B949E" class="td3"/>
       </g>
       <g class="a2">
-        <rect x="8" y="96" width="366" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <text x="26" y="119" class="sans" font-size="13.5" font-weight="500" fill="#1F2328">Student · Builder <tspan font-weight="400" fill="#656D76">— shipping AI &amp; web projects.</tspan></text>
+        <rect x="8" y="96" width="366" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+        <text x="26" y="119" class="sans" font-size="13.5" font-weight="500" fill="#F0F6FC">Student · Builder <tspan font-weight="400" fill="#8B949E">— shipping AI &amp; web projects.</tspan></text>
       </g>
     </g>
   </g>
 
-  <rect x="4" y="146" width="552" height="52" rx="26" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+  <!-- ChatGPT/Claude-style Input Pill -->
+  <rect x="4" y="146" width="552" height="52" rx="26" fill="#161B22" stroke="#30363D" stroke-width="1"/>
 
   <g clip-path="url(#pillClip)">
     <g class="g-c1">
@@ -246,7 +276,7 @@
     </g>
   </g>
 
-  <circle cx="530" cy="172" r="16" fill="#D0D7DE" class="send-intro"/>
-  <circle cx="530" cy="172" r="16" fill="#D0D7DE" class="send-loop"/>
-  <path d="M530 179 V165 M525 170 L530 165 L535 170" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="530" cy="172" r="16" fill="#21262D" class="send-intro"/>
+  <circle cx="530" cy="172" r="16" fill="#21262D" class="send-loop"/>
+  <path d="M530 179 V165 M525 170 L530 165 L535 170" stroke="#F0F6FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

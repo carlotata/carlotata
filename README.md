@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/chatbox-clean-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/chatbox-clean-light.svg" />
-    <img src="./assets/chatbox-clean-dark.svg" alt="Carl Aviso" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/chatbox-qa-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/chatbox-qa-light.svg" />
+    <img src="./assets/chatbox-qa-dark.svg" alt="Carl Aviso" />
   </picture>
 </div>
 

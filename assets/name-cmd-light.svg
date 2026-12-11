@@ -1,22 +1,21 @@
 <svg width="560" height="64" viewBox="0 0 560 64" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <clipPath id="clipC1"><rect x="171" y="0" width="0" height="64" class="m-c1"/></clipPath>
-    <clipPath id="clipC2"><rect x="162" y="0" width="0" height="64" class="m-c2"/></clipPath>
-    <clipPath id="clipC3"><rect x="145" y="0" width="0" height="64" class="m-c3"/></clipPath>
-    <clipPath id="clipL1"><rect x="184" y="0" width="0" height="64" class="m-l1"/></clipPath>
-    <clipPath id="clipL2"><rect x="117" y="0" width="0" height="64" class="m-l2"/></clipPath>
+    <clipPath id="clipC1"><rect x="28" y="8" width="0" height="48" class="m-c1"/></clipPath>
+    <clipPath id="clipC2"><rect x="28" y="8" width="0" height="48" class="m-c2"/></clipPath>
+    <clipPath id="clipC3"><rect x="28" y="8" width="0" height="48" class="m-c3"/></clipPath>
+    <clipPath id="clipL1"><rect x="28" y="8" width="0" height="48" class="m-l1"/></clipPath>
+    <clipPath id="clipL2"><rect x="28" y="8" width="0" height="48" class="m-l2"/></clipPath>
   </defs>
   <style>
     .txt {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      font-size: 32px;
+      font-size: 18px;
       font-weight: 600;
       fill: #1F2328;
-      letter-spacing: -0.01em;
     }
     .cmd-txt {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-      font-size: 28px;
+      font-size: 17px;
       font-weight: 500;
       fill: #0969DA;
     }
@@ -29,107 +28,86 @@
       50.01%, 100% { opacity: 0; }
     }
 
+    .send-btn {
+      animation:
+        sendFlash 0.35s ease-out 0.96s 1,
+        sendFlash 0.35s ease-out 3.46s 1,
+        sendFlash 0.35s ease-out 5.96s 1;
+    }
+    @keyframes sendFlash {
+      0%   { fill: #D0D7DE; }
+      45%  { fill: #0969DA; }
+      100% { fill: #D0D7DE; }
+    }
+
     .g-c1 { animation: hide1 0.01s linear 2.45s forwards; }
     @keyframes hide1 { to { opacity: 0; } }
     .m-c1 { animation: typeC1 2.4s steps(13, end) 0s forwards; }
-    @keyframes typeC1 {
-      0%   { width: 0px; }
-      40%  { width: 220px; }
-      80%  { width: 220px; }
-      100% { width: 0px; }
-    }
+    @keyframes typeC1 { 0% { width: 0px; } 40%, 80% { width: 136px; } 100% { width: 0px; } }
     .k-c1 { animation: caretC1 2.4s linear 0s forwards; }
-    @keyframes caretC1 {
-      0%   { transform: translateX(171px); }
-      40%  { transform: translateX(392px); }
-      80%  { transform: translateX(392px); }
-      100% { transform: translateX(171px); }
-    }
+    @keyframes caretC1 { 0% { transform: translateX(28px); } 40%, 80% { transform: translateX(165px); } 100% { transform: translateX(28px); } }
 
     .g-c2 { opacity: 0; animation: show2 0.01s linear 2.50s forwards, hide2 0.01s linear 4.95s forwards; }
     @keyframes show2 { to { opacity: 1; } }
     @keyframes hide2 { to { opacity: 0; } }
     .m-c2 { animation: typeC2 2.4s steps(14, end) 2.50s forwards; }
-    @keyframes typeC2 {
-      0%   { width: 0px; }
-      40%  { width: 238px; }
-      80%  { width: 238px; }
-      100% { width: 0px; }
-    }
+    @keyframes typeC2 { 0% { width: 0px; } 40%, 80% { width: 146px; } 100% { width: 0px; } }
     .k-c2 { animation: caretC2 2.4s linear 2.50s forwards; }
-    @keyframes caretC2 {
-      0%   { transform: translateX(162px); }
-      40%  { transform: translateX(401px); }
-      80%  { transform: translateX(401px); }
-      100% { transform: translateX(162px); }
-    }
+    @keyframes caretC2 { 0% { transform: translateX(28px); } 40%, 80% { transform: translateX(175px); } 100% { transform: translateX(28px); } }
 
     .g-c3 { opacity: 0; animation: show3 0.01s linear 5.00s forwards, hide3 0.01s linear 7.45s forwards; }
     @keyframes show3 { to { opacity: 1; } }
     @keyframes hide3 { to { opacity: 0; } }
     .m-c3 { animation: typeC3 2.4s steps(16, end) 5.00s forwards; }
-    @keyframes typeC3 {
-      0%   { width: 0px; }
-      40%  { width: 272px; }
-      80%  { width: 272px; }
-      100% { width: 0px; }
-    }
+    @keyframes typeC3 { 0% { width: 0px; } 40%, 80% { width: 168px; } 100% { width: 0px; } }
     .k-c3 { animation: caretC3 2.4s linear 5.00s forwards; }
-    @keyframes caretC3 {
-      0%   { transform: translateX(145px); }
-      40%  { transform: translateX(418px); }
-      80%  { transform: translateX(418px); }
-      100% { transform: translateX(145px); }
-    }
+    @keyframes caretC3 { 0% { transform: translateX(28px); } 40%, 80% { transform: translateX(197px); } 100% { transform: translateX(28px); } }
 
     .g-loop { opacity: 0; animation: showLoop 0.01s linear 7.55s forwards; }
     @keyframes showLoop { to { opacity: 1; } }
 
     .m-l1 { animation: typeL1 7s steps(10, end) 7.55s infinite; }
-    @keyframes typeL1 {
-      0%        { width: 0px; }
-      18%       { width: 192px; }
-      38%       { width: 192px; }
-      48%, 100% { width: 0px; }
-    }
+    @keyframes typeL1 { 0% { width: 0px; } 18%, 38% { width: 112px; } 48%, 100% { width: 0px; } }
 
     .m-l2 { animation: typeL2 7s steps(17, end) 7.55s infinite; }
-    @keyframes typeL2 {
-      0%, 50%   { width: 0px; }
-      72%       { width: 326.4px; }
-      88%       { width: 326.4px; }
-      98%, 100% { width: 0px; }
-    }
+    @keyframes typeL2 { 0%, 50% { width: 0px; } 72%, 88% { width: 188px; } 98%, 100% { width: 0px; } }
 
     .k-loop { animation: caretLoop 7s linear 7.55s infinite; }
     @keyframes caretLoop {
-      0%   { transform: translateX(184px); }
-      18%  { transform: translateX(378px); }
-      38%  { transform: translateX(378px); }
-      48%  { transform: translateX(184px); }
-      50%  { transform: translateX(117px); }
-      72%  { transform: translateX(445px); }
-      88%  { transform: translateX(445px); }
-      98%  { transform: translateX(117px); }
-      100% { transform: translateX(184px); }
+      0%   { transform: translateX(28px); }
+      18%  { transform: translateX(141px); }
+      38%  { transform: translateX(141px); }
+      48%  { transform: translateX(28px); }
+      50%  { transform: translateX(28px); }
+      72%  { transform: translateX(217px); }
+      88%  { transform: translateX(217px); }
+      98%  { transform: translateX(28px); }
+      100% { transform: translateX(28px); }
     }
   </style>
 
+  <!-- ChatGPT/Claude-style Input Pill -->
+  <rect x="4" y="6" width="552" height="52" rx="26" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+
   <g class="g-c1">
-    <g clip-path="url(#clipC1)"><text x="171" y="42" class="cmd-txt">whoami --info</text></g>
-    <g class="k-c1"><rect x="0" y="16" width="3" height="32" rx="1.5" class="caret"/></g>
+    <g clip-path="url(#clipC1)"><text x="28" y="38" class="cmd-txt">whoami --info</text></g>
+    <g class="k-c1"><rect x="0" y="21" width="2.2" height="22" rx="1" class="caret"/></g>
   </g>
   <g class="g-c2">
-    <g clip-path="url(#clipC2)"><text x="162" y="42" class="cmd-txt">whoami --stack</text></g>
-    <g class="k-c2"><rect x="0" y="16" width="3" height="32" rx="1.5" class="caret"/></g>
+    <g clip-path="url(#clipC2)"><text x="28" y="38" class="cmd-txt">whoami --stack</text></g>
+    <g class="k-c2"><rect x="0" y="21" width="2.2" height="22" rx="1" class="caret"/></g>
   </g>
   <g class="g-c3">
-    <g clip-path="url(#clipC3)"><text x="145" y="42" class="cmd-txt">whoami --contrib</text></g>
-    <g class="k-c3"><rect x="0" y="16" width="3" height="32" rx="1.5" class="caret"/></g>
+    <g clip-path="url(#clipC3)"><text x="28" y="38" class="cmd-txt">whoami --contrib</text></g>
+    <g class="k-c3"><rect x="0" y="21" width="2.2" height="22" rx="1" class="caret"/></g>
   </g>
   <g class="g-loop">
-    <g clip-path="url(#clipL1)"><text x="184" y="43" class="txt">Carl Aviso</text></g>
-    <g clip-path="url(#clipL2)"><text x="117" y="43" class="txt">Student · Builder</text></g>
-    <g class="k-loop"><rect x="0" y="15" width="3" height="34" rx="1.5" class="caret"/></g>
+    <g clip-path="url(#clipL1)"><text x="28" y="38" class="txt">Carl Aviso</text></g>
+    <g clip-path="url(#clipL2)"><text x="28" y="38" class="txt">Student · Builder</text></g>
+    <g class="k-loop"><rect x="0" y="21" width="2.2" height="22" rx="1" class="caret"/></g>
   </g>
+
+  <!-- Send arrow button -->
+  <circle cx="530" cy="32" r="16" fill="#D0D7DE" class="send-btn"/>
+  <path d="M530 39 V25 M525 30 L530 25 L535 30" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

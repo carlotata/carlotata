@@ -25,17 +25,20 @@
     .caret { fill: #0969DA; animation: blink 0.8s steps(1, end) infinite; }
     @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 
-    .send-intro {
-      animation:
-        sendFlash 0.35s ease-out 1.10s 1,
-        sendFlash 0.35s ease-out 3.60s 1,
-        sendFlash 0.35s ease-out 6.10s 1;
+    .send-intro { animation: sendIntroFlow 6.50s ease-out 0s forwards; }
+    @keyframes sendIntroFlow {
+      0%, 16.5%   { fill: #D0D7DE; }
+      18%, 20.5%  { fill: #0969DA; }
+      22.5%, 55%  { fill: #D0D7DE; }
+      56.5%, 59%  { fill: #0969DA; }
+      61%, 93.5%  { fill: #D0D7DE; }
+      95%, 97.5%  { fill: #0969DA; }
+      100%        { fill: #D0D7DE; }
     }
     .send-loop {
       opacity: 0;
       animation: showLoop 0.01s linear 7.55s forwards, loopFlash 8s linear 7.55s infinite;
     }
-    @keyframes sendFlash { 0% { fill: #D0D7DE; } 40% { fill: #0969DA; } 100% { fill: #D0D7DE; } }
     @keyframes loopFlash {
       0%, 22%   { fill: #D0D7DE; }
       24%, 27%  { fill: #0969DA; }
@@ -80,38 +83,38 @@
     .k-l2 { animation: caretL2 8s steps(16, end) 7.55s infinite; }
     @keyframes caretL2 { 0%, 50% { transform: translateX(28px); } 72%, 74% { transform: translateX(191px); } 74.01%, 100% { transform: translateX(28px); } }
 
-    .b-c1 {
-      opacity: 0;
-      animation:
-        stackMid   0.35s cubic-bezier(0.22,1,0.36,1) 1.10s forwards,
-        settleDown 0.35s cubic-bezier(0.22,1,0.36,1) 2.02s forwards,
-        liftFromBot 0.35s cubic-bezier(0.22,1,0.36,1) 3.60s forwards,
-        settleMid  0.35s cubic-bezier(0.22,1,0.36,1) 4.52s forwards,
-        shiftOut   0.35s cubic-bezier(0.22,1,0.36,1) 6.10s forwards;
+    .b-c1 { opacity: 0; animation: flowC1 6.45s cubic-bezier(0.22,1,0.36,1) 0s forwards; }
+    @keyframes flowC1 {
+      0%, 17.0%    { opacity: 0; transform: translateY(68px); }
+      22.5%, 55.8% { opacity: 1; transform: translateY(52px); }
+      61.2%, 94.6% { opacity: 1; transform: translateY(8px); }
+      100%         { opacity: 0; transform: translateY(-36px); }
     }
-    .b-c2 {
-      opacity: 0;
-      animation:
-        stackMid   0.35s cubic-bezier(0.22,1,0.36,1) 3.60s forwards,
-        settleDown 0.35s cubic-bezier(0.22,1,0.36,1) 4.52s forwards,
-        liftFromBot 0.35s cubic-bezier(0.22,1,0.36,1) 6.10s forwards,
-        settleMid  0.35s cubic-bezier(0.22,1,0.36,1) 7.02s forwards,
-        shiftOut   0.35s cubic-bezier(0.22,1,0.36,1) 9.40s forwards;
+    .b-c2 { opacity: 0; animation: flowC2 9.75s cubic-bezier(0.22,1,0.36,1) 0s forwards; }
+    @keyframes flowC2 {
+      0%, 36.9%    { opacity: 0; transform: translateY(68px); }
+      40.5%, 62.6% { opacity: 1; transform: translateY(52px); }
+      66.2%, 96.4% { opacity: 1; transform: translateY(8px); }
+      100%         { opacity: 0; transform: translateY(-36px); }
     }
-    .b-c3 {
-      opacity: 0;
-      animation:
-        stackMid    0.35s cubic-bezier(0.22,1,0.36,1) 6.10s forwards,
-        settleDown  0.35s cubic-bezier(0.22,1,0.36,1) 7.02s forwards,
-        liftFromBot 0.35s cubic-bezier(0.22,1,0.36,1) 9.40s forwards,
-        shiftOutTop 0.35s cubic-bezier(0.22,1,0.36,1) 13.47s forwards;
+    .b-c3 { opacity: 0; animation: flowC3 13.55s cubic-bezier(0.22,1,0.36,1) 0s forwards; }
+    @keyframes flowC3 {
+      0%, 45.0%    { opacity: 0; transform: translateY(68px); }
+      47.6%, 69.3% { opacity: 1; transform: translateY(52px); }
+      72.0%, 97.6% { opacity: 1; transform: translateY(8px); }
+      100%         { opacity: 0; transform: translateY(-36px); }
     }
-    @keyframes stackMid    { from { opacity: 0; transform: translateY(72px); } to { opacity: 1; transform: translateY(52px); } }
-    @keyframes settleDown  { from { transform: translateY(52px); } to { transform: translateY(96px); } }
-    @keyframes liftFromBot { from { transform: translateY(96px); } to { transform: translateY(8px); } }
-    @keyframes settleMid   { from { transform: translateY(8px); } to { transform: translateY(52px); } }
-    @keyframes shiftOut    { from { opacity: 1; transform: translateY(52px); } to { opacity: 0; transform: translateY(-36px); } }
-    @keyframes shiftOutTop { from { opacity: 1; transform: translateY(8px); } to { opacity: 0; transform: translateY(-36px); } }
+
+    .tc-intro { opacity: 0; animation: tcIntroFlow 7.05s ease-out 0s forwards; }
+    @keyframes tcIntroFlow {
+      0%, 15.8%    { opacity: 0; transform: translateY(6px); }
+      17.8%, 27.5% { opacity: 1; transform: translateY(0px); }
+      28.7%, 51.3% { opacity: 0; transform: translateY(6px); }
+      53.3%, 63.0% { opacity: 1; transform: translateY(0px); }
+      64.2%, 86.8% { opacity: 0; transform: translateY(6px); }
+      88.8%, 98.5% { opacity: 1; transform: translateY(0px); }
+      100%         { opacity: 0; transform: translateY(0px); }
+    }
 
     .q1 { opacity: 0; animation: showQ1 8s cubic-bezier(0.22,1,0.36,1) 7.55s infinite; }
     @keyframes showQ1 {
@@ -154,18 +157,6 @@
       88%, 100% { opacity: 1; transform: translateY(0px); }
     }
 
-    .tc-intro {
-      opacity: 0;
-      animation:
-        thinkPulse 0.90s ease-out 1.12s 1,
-        thinkPulse 0.90s ease-out 3.62s 1,
-        thinkPulse 0.90s ease-out 6.12s 1;
-    }
-    @keyframes thinkPulse {
-      0%        { opacity: 0; transform: translateY(5px); }
-      20%, 82%  { opacity: 1; transform: translateY(0px); }
-      100%      { opacity: 0; transform: translateY(0px); }
-    }
     .td1 { animation: tdBounce 0.6s ease-in-out 0.0s infinite; }
     .td2 { animation: tdBounce 0.6s ease-in-out 0.12s infinite; }
     .td3 { animation: tdBounce 0.6s ease-in-out 0.24s infinite; }
@@ -189,41 +180,41 @@
       <text x="467" y="23" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">whoami --contrib</text>
     </g>
     <g class="tc-intro">
-      <rect x="8" y="94" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-      <circle cx="27" cy="112" r="3" fill="#656D76" class="td1"/>
-      <circle cx="41" cy="112" r="3" fill="#656D76" class="td2"/>
-      <circle cx="55" cy="112" r="3" fill="#656D76" class="td3"/>
+      <rect x="8" y="96" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+      <circle cx="27" cy="114" r="3" fill="#656D76" class="td1"/>
+      <circle cx="41" cy="114" r="3" fill="#656D76" class="td2"/>
+      <circle cx="55" cy="114" r="3" fill="#656D76" class="td3"/>
     </g>
 
     <g class="q1">
-      <rect x="364" y="48" width="188" height="36" rx="18" fill="#0969DA"/>
-      <text x="458" y="71" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">Who owns this profile?</text>
+      <rect x="364" y="52" width="188" height="36" rx="18" fill="#0969DA"/>
+      <text x="458" y="75" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">Who owns this profile?</text>
     </g>
     <g class="t1">
-      <rect x="8" y="94" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-      <circle cx="27" cy="112" r="3" fill="#656D76" class="td1"/>
-      <circle cx="41" cy="112" r="3" fill="#656D76" class="td2"/>
-      <circle cx="55" cy="112" r="3" fill="#656D76" class="td3"/>
+      <rect x="8" y="96" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+      <circle cx="27" cy="114" r="3" fill="#656D76" class="td1"/>
+      <circle cx="41" cy="114" r="3" fill="#656D76" class="td2"/>
+      <circle cx="55" cy="114" r="3" fill="#656D76" class="td3"/>
     </g>
     <g class="a1">
-      <rect x="8" y="94" width="234" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-      <text x="26" y="117" class="sans" font-size="13.5" font-weight="500" fill="#1F2328">This is <tspan fill="#0969DA">Carl Aviso</tspan>'s profile.</text>
+      <rect x="8" y="96" width="234" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+      <text x="26" y="119" class="sans" font-size="13.5" font-weight="500" fill="#1F2328">This is <tspan fill="#0969DA">Carl Aviso</tspan>'s profile.</text>
     </g>
 
     <g class="qa2-gate">
       <g class="q2">
-        <rect x="404" y="48" width="148" height="36" rx="18" fill="#0969DA"/>
-        <text x="478" y="71" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">What does he do?</text>
+        <rect x="404" y="52" width="148" height="36" rx="18" fill="#0969DA"/>
+        <text x="478" y="75" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">What does he do?</text>
       </g>
       <g class="t2">
-        <rect x="8" y="94" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <circle cx="27" cy="112" r="3" fill="#656D76" class="td1"/>
-        <circle cx="41" cy="112" r="3" fill="#656D76" class="td2"/>
-        <circle cx="55" cy="112" r="3" fill="#656D76" class="td3"/>
+        <rect x="8" y="96" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+        <circle cx="27" cy="114" r="3" fill="#656D76" class="td1"/>
+        <circle cx="41" cy="114" r="3" fill="#656D76" class="td2"/>
+        <circle cx="55" cy="114" r="3" fill="#656D76" class="td3"/>
       </g>
       <g class="a2">
-        <rect x="8" y="94" width="366" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <text x="26" y="117" class="sans" font-size="13.5" font-weight="500" fill="#1F2328">Student · Builder <tspan font-weight="400" fill="#656D76">— shipping AI &amp; web projects.</tspan></text>
+        <rect x="8" y="96" width="366" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+        <text x="26" y="119" class="sans" font-size="13.5" font-weight="500" fill="#1F2328">Student · Builder <tspan font-weight="400" fill="#656D76">— shipping AI &amp; web projects.</tspan></text>
       </g>
     </g>
   </g>

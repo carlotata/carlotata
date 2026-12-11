@@ -5,13 +5,13 @@
 <br />
 
 <div align="center">
-  <img src="./assets/terminal.svg" alt="About Carl Aviso" width="100%" />
+  <img src="https://skillicons.dev/icons?i=html,js,ts,py,vue,cs,php&theme=dark" alt="Tech Stack" />
 </div>
 
 <br />
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=html,js,ts,py,vue,cs,php&theme=dark" alt="Tech Stack" />
+  <img src="./assets/terminal.svg" alt="About Carl Aviso" width="100%" />
 </div>
 
 <br />

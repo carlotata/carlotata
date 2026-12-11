@@ -1,28 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/name-cmd.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/name-cmd-light.svg" />
-    <img src="./assets/name-cmd.svg" alt="Carl Aviso" />
-  </picture>
-</div>
-
-<br />
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-pop.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-pop-light.svg" />
-    <img src="./assets/terminal-pop.svg" alt="About Carl Aviso" width="100%" />
-  </picture>
-</div>
-
-<br />
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-pop.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-pop-light.svg" />
-    <img src="./assets/stack-pop.svg" alt="Tech Stack" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/chat-profile-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/chat-profile-light.svg" />
+    <img src="./assets/chat-profile-dark.svg" alt="Carl Aviso — Interactive Profile" width="100%" />
   </picture>
 </div>
 

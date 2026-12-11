@@ -1,4 +1,4 @@
-﻿<svg width="900" height="504" viewBox="0 0 900 504" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="900" height="504" viewBox="0 0 900 504" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <svg x="170" y="0" width="560" height="204" viewBox="0 0 560 204" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <clipPath id="feedClip"><rect x="0" y="4" width="560" height="134"/></clipPath>
@@ -15,15 +15,15 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-size: 16.5px;
       font-weight: 500;
-      fill: #1F2328;
+      fill: #F0F6FC;
     }
     .cmd-txt {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-size: 16.5px;
       font-weight: 500;
-      fill: #0969DA;
+      fill: #58A6FF;
     }
-    .caret { fill: #0969DA; animation: blink 0.8s steps(1, end) infinite; }
+    .caret { fill: #58A6FF; animation: blink 0.8s steps(1, end) infinite; }
     @keyframes blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
 
     .send-intro {
@@ -36,15 +36,16 @@
       opacity: 0;
       animation: showLoop 0.01s linear 7.55s forwards, loopFlash 8s linear 7.55s infinite;
     }
-    @keyframes sendFlash { 0% { fill: #D0D7DE; } 40% { fill: #0969DA; } 100% { fill: #D0D7DE; } }
+    @keyframes sendFlash { 0% { fill: #21262D; } 40% { fill: #58A6FF; } 100% { fill: #21262D; } }
     @keyframes loopFlash {
-      0%, 22%   { fill: #D0D7DE; }
-      24%, 27%  { fill: #0969DA; }
-      30%, 72%  { fill: #D0D7DE; }
-      74%, 77%  { fill: #0969DA; }
-      80%, 100% { fill: #D0D7DE; }
+      0%, 22%   { fill: #21262D; }
+      24%, 27%  { fill: #58A6FF; }
+      30%, 72%  { fill: #21262D; }
+      74%, 77%  { fill: #58A6FF; }
+      80%, 100% { fill: #21262D; }
     }
 
+    /* 1. Intro commands */
     .g-c1 { animation: clearIntro 1.10s steps(1, end) 0s forwards; }
     .m-c1 { animation: typeC1 1.0s steps(13, end) 0s forwards; }
     .k-c1 { animation: caretC1 1.0s steps(13, end) 0s forwards; }
@@ -64,6 +65,7 @@
     @keyframes typeC3  { from { width: 0px; } to { width: 168px; } }
     @keyframes caretC3 { from { transform: translateX(28px); } to { transform: translateX(197px); } }
 
+    /* 2. Conversational Loop (8s cycle starting at 7.55s) */
     .g-loop { opacity: 0; animation: showLoop 0.01s linear 7.55s forwards; }
     @keyframes showLoop { to { opacity: 1; } }
 
@@ -81,6 +83,7 @@
     .k-l2 { animation: caretL2 8s steps(16, end) 7.55s infinite; }
     @keyframes caretL2 { 0%, 50% { transform: translateX(28px); } 72%, 74% { transform: translateX(191px); } 74.01%, 100% { transform: translateX(28px); } }
 
+    /* 3. Intro command bubbles: land at y=52 during thinking, then settle smoothly down to y=96 when thinking perishes */
     .b-c1 {
       opacity: 0;
       animation:
@@ -114,47 +117,49 @@
     @keyframes shiftOut    { from { opacity: 1; transform: translateY(52px); } to { opacity: 0; transform: translateY(-36px); } }
     @keyframes shiftOutTop { from { opacity: 1; transform: translateY(8px); } to { opacity: 0; transform: translateY(-36px); } }
 
+    /* 4. Separate Q, Thinking (3 bouncing dots), and A animations */
     .q1 { opacity: 0; animation: showQ1 8s cubic-bezier(0.22,1,0.36,1) 7.55s infinite; }
     @keyframes showQ1 {
-      0%, 23%   { opacity: 0; transform: translateY(16px); }
-      26%, 71%  { opacity: 1; transform: translateY(0px); }
-      75%, 100% { opacity: 0; transform: translateY(-44px); }
+      0%, 24%   { opacity: 0; transform: translateY(46px); }
+      28%, 74%  { opacity: 1; transform: translateY(0px); }
+      78%, 100% { opacity: 0; transform: translateY(-92px); }
     }
     .t1 { opacity: 0; animation: showT1 8s ease-out 7.55s infinite; }
     @keyframes showT1 {
-      0%, 25%   { opacity: 0; transform: translateY(6px); }
-      27%, 34%  { opacity: 1; transform: translateY(0px); }
-      35%, 100% { opacity: 0; transform: translateY(0px); }
+      0%, 26%   { opacity: 0; transform: translateY(6px); }
+      28%, 35%  { opacity: 1; transform: translateY(0px); }
+      36%, 100% { opacity: 0; transform: translateY(0px); }
     }
     .a1 { opacity: 0; animation: showA1 8s cubic-bezier(0.22,1,0.36,1) 7.55s infinite; }
     @keyframes showA1 {
-      0%, 34%   { opacity: 0; transform: translateY(8px); }
-      37%, 71%  { opacity: 1; transform: translateY(0px); }
-      75%, 100% { opacity: 0; transform: translateY(-44px); }
+      0%, 35%   { opacity: 0; transform: translateY(12px); }
+      39%, 74%  { opacity: 1; transform: translateY(0px); }
+      78%, 100% { opacity: 0; transform: translateY(-92px); }
     }
 
     .qa2-gate { opacity: 0; animation: showLoop 0.01s linear 13.40s forwards; }
     .q2 { opacity: 0; animation: showQ2 8s cubic-bezier(0.22,1,0.36,1) 7.55s infinite; }
     @keyframes showQ2 {
-      0%, 21%   { opacity: 1; transform: translateY(0px); }
-      25%, 73%  { opacity: 0; transform: translateY(-44px); }
-      74%       { opacity: 0; transform: translateY(16px); }
-      77%, 100% { opacity: 1; transform: translateY(0px); }
+      0%, 24%   { opacity: 1; transform: translateY(0px); }
+      28%, 73%  { opacity: 0; transform: translateY(-92px); }
+      74%       { opacity: 0; transform: translateY(46px); }
+      78%, 100% { opacity: 1; transform: translateY(0px); }
     }
     .t2 { opacity: 0; animation: showT2 8s ease-out 7.55s infinite; }
     @keyframes showT2 {
-      0%, 75%   { opacity: 0; transform: translateY(6px); }
-      77%, 84%  { opacity: 1; transform: translateY(0px); }
-      85%, 100% { opacity: 0; transform: translateY(0px); }
+      0%, 76%   { opacity: 0; transform: translateY(6px); }
+      78%, 85%  { opacity: 1; transform: translateY(0px); }
+      86%, 100% { opacity: 0; transform: translateY(0px); }
     }
     .a2 { opacity: 0; animation: showA2 8s cubic-bezier(0.22,1,0.36,1) 7.55s infinite; }
     @keyframes showA2 {
-      0%, 21%   { opacity: 1; transform: translateY(0px); }
-      25%, 84%  { opacity: 0; transform: translateY(-44px); }
-      85%       { opacity: 0; transform: translateY(8px); }
-      88%, 100% { opacity: 1; transform: translateY(0px); }
+      0%, 24%   { opacity: 1; transform: translateY(0px); }
+      28%, 84%  { opacity: 0; transform: translateY(-92px); }
+      85%       { opacity: 0; transform: translateY(12px); }
+      89%, 100% { opacity: 1; transform: translateY(0px); }
     }
 
+    /* Bouncing thinking dots */
     .tc-intro {
       opacity: 0;
       animation:
@@ -176,60 +181,64 @@
     }
   </style>
 
+  <!-- Chat History Feed -->
   <g clip-path="url(#feedClip)">
     <g class="b-c1">
-      <rect x="406" y="0" width="146" height="36" rx="18" fill="#0969DA"/>
+      <rect x="406" y="0" width="146" height="36" rx="18" fill="#1F6FEB"/>
       <text x="479" y="23" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">whoami --info</text>
     </g>
     <g class="b-c2">
-      <rect x="396" y="0" width="156" height="36" rx="18" fill="#0969DA"/>
+      <rect x="396" y="0" width="156" height="36" rx="18" fill="#1F6FEB"/>
       <text x="474" y="23" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">whoami --stack</text>
     </g>
     <g class="b-c3">
-      <rect x="382" y="0" width="170" height="36" rx="18" fill="#0969DA"/>
+      <rect x="382" y="0" width="170" height="36" rx="18" fill="#1F6FEB"/>
       <text x="467" y="23" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">whoami --contrib</text>
     </g>
     <g class="tc-intro">
-      <rect x="8" y="94" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-      <circle cx="27" cy="112" r="3" fill="#656D76" class="td1"/>
-      <circle cx="41" cy="112" r="3" fill="#656D76" class="td2"/>
-      <circle cx="55" cy="112" r="3" fill="#656D76" class="td3"/>
+      <rect x="8" y="94" width="66" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <circle cx="27" cy="112" r="3" fill="#8B949E" class="td1"/>
+      <circle cx="41" cy="112" r="3" fill="#8B949E" class="td2"/>
+      <circle cx="55" cy="112" r="3" fill="#8B949E" class="td3"/>
     </g>
 
+    <!-- QA Pair 1 -->
     <g class="q1">
-      <rect x="364" y="48" width="188" height="36" rx="18" fill="#0969DA"/>
+      <rect x="364" y="48" width="188" height="36" rx="18" fill="#1F6FEB"/>
       <text x="458" y="71" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">Who owns this profile?</text>
     </g>
     <g class="t1">
-      <rect x="8" y="94" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-      <circle cx="27" cy="112" r="3" fill="#656D76" class="td1"/>
-      <circle cx="41" cy="112" r="3" fill="#656D76" class="td2"/>
-      <circle cx="55" cy="112" r="3" fill="#656D76" class="td3"/>
+      <rect x="8" y="94" width="66" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <circle cx="27" cy="112" r="3" fill="#8B949E" class="td1"/>
+      <circle cx="41" cy="112" r="3" fill="#8B949E" class="td2"/>
+      <circle cx="55" cy="112" r="3" fill="#8B949E" class="td3"/>
     </g>
     <g class="a1">
-      <rect x="8" y="94" width="234" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-      <text x="26" y="117" class="sans" font-size="13.5" font-weight="500" fill="#1F2328">This is <tspan fill="#0969DA">Carl Aviso</tspan>'s profile.</text>
+      <rect x="8" y="94" width="234" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+      <text x="26" y="117" class="sans" font-size="13.5" font-weight="500" fill="#F0F6FC">This is <tspan fill="#58A6FF">Carl Aviso</tspan>'s profile.</text>
     </g>
 
+    <!-- QA Pair 2 -->
     <g class="qa2-gate">
       <g class="q2">
-        <rect x="404" y="48" width="148" height="36" rx="18" fill="#0969DA"/>
+        <rect x="404" y="48" width="148" height="36" rx="18" fill="#1F6FEB"/>
         <text x="478" y="71" text-anchor="middle" class="sans" font-size="13.5" font-weight="500" fill="#FFFFFF">What does he do?</text>
       </g>
       <g class="t2">
-        <rect x="8" y="94" width="66" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <circle cx="27" cy="112" r="3" fill="#656D76" class="td1"/>
-        <circle cx="41" cy="112" r="3" fill="#656D76" class="td2"/>
-        <circle cx="55" cy="112" r="3" fill="#656D76" class="td3"/>
+        <rect x="8" y="94" width="66" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+        <circle cx="27" cy="112" r="3" fill="#8B949E" class="td1"/>
+        <circle cx="41" cy="112" r="3" fill="#8B949E" class="td2"/>
+        <circle cx="55" cy="112" r="3" fill="#8B949E" class="td3"/>
       </g>
       <g class="a2">
-        <rect x="8" y="94" width="366" height="36" rx="18" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
-        <text x="26" y="117" class="sans" font-size="13.5" font-weight="500" fill="#1F2328">Student Â· Builder <tspan font-weight="400" fill="#656D76">â€” shipping AI &amp; web projects.</tspan></text>
+        <rect x="8" y="94" width="366" height="36" rx="18" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+        <text x="26" y="117" class="sans" font-size="13.5" font-weight="500" fill="#F0F6FC">Student &#183; Builder <tspan font-weight="400" fill="#8B949E">&#8212; shipping AI &amp; web projects.</tspan></text>
       </g>
     </g>
   </g>
 
-  <rect x="4" y="146" width="552" height="52" rx="26" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/>
+  <!-- ChatGPT/Claude-style Input Pill -->
+  <rect x="4" y="146" width="552" height="52" rx="26" fill="#161B22" stroke="#30363D" stroke-width="1"/>
 
   <g clip-path="url(#pillClip)">
     <g class="g-c1">
@@ -256,9 +265,9 @@
     </g>
   </g>
 
-  <circle cx="530" cy="172" r="16" fill="#D0D7DE" class="send-intro"/>
-  <circle cx="530" cy="172" r="16" fill="#D0D7DE" class="send-loop"/>
-  <path d="M530 179 V165 M525 170 L530 165 L535 170" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="530" cy="172" r="16" fill="#21262D" class="send-intro"/>
+  <circle cx="530" cy="172" r="16" fill="#21262D" class="send-loop"/>
+  <path d="M530 179 V165 M525 170 L530 165 L535 170" stroke="#F0F6FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 <svg x="0" y="220" width="900" height="196" viewBox="0 0 900 196" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -271,17 +280,18 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
       font-size: 12px;
       font-weight: 500;
-      fill: #656D76;
+      fill: #8B949E;
     }
     .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-size: 13.5px;
     }
-    .prompt { fill: #0969DA; font-weight: 600; }
-    .cmd { fill: #1F2328; font-weight: 500; }
-    .key { fill: #656D76; }
-    .val { fill: #1F2328; }
+    .prompt { fill: #58A6FF; font-weight: 600; }
+    .cmd { fill: #F0F6FC; font-weight: 500; }
+    .key { fill: #8B949E; }
+    .val { fill: #E6EDF3; }
 
+    /* One-shot springy pop-in right as whoami info finishes (1.10s) */
     .window-pop {
       transform-box: fill-box;
       transform-origin: center;
@@ -294,6 +304,7 @@
       100% { opacity: 1; transform: scale(1) translateY(0px); }
     }
 
+    /* Subtle staggered line pops inside the window */
     .r1 { opacity: 0; animation: linePop 0.28s ease-out 2.20s both; }
     .r2 { opacity: 0; animation: linePop 0.28s ease-out 2.28s both; }
     .r3 { opacity: 0; animation: linePop 0.28s ease-out 2.36s both; }
@@ -309,22 +320,25 @@
 
   <g class="window-pop">
     <g clip-path="url(#winClip)">
-      <rect x="10" y="8" width="880" height="180" fill="#FFFFFF"/>
-      <rect x="10" y="8" width="880" height="34" fill="#F6F8FA"/>
-      <line x1="10" y1="42" x2="890" y2="42" stroke="#D0D7DE" stroke-width="1"/>
+      <rect x="10" y="8" width="880" height="180" fill="#0D1117"/>
+      <rect x="10" y="8" width="880" height="34" fill="#161B22"/>
+      <line x1="10" y1="42" x2="890" y2="42" stroke="#21262D" stroke-width="1"/>
     </g>
 
-    <rect x="10.5" y="8.5" width="879" height="179" rx="12" stroke="#D0D7DE" stroke-width="1"/>
+    <rect x="10.5" y="8.5" width="879" height="179" rx="12" stroke="#21262D" stroke-width="1"/>
 
+    <!-- Traffic light controls -->
     <circle cx="30" cy="25" r="5.5" fill="#FF5F56"/>
     <circle cx="48" cy="25" r="5.5" fill="#FFBD2E"/>
     <circle cx="66" cy="25" r="5.5" fill="#27C93F"/>
-    <text x="450" y="29" text-anchor="middle" class="title">carlotata â€” zsh</text>
+    <text x="450" y="29" text-anchor="middle" class="title">carlotata &#8212; zsh</text>
 
+    <!-- Command header -->
     <text x="38" y="72" class="mono"><tspan class="prompt">~</tspan> <tspan class="cmd">whoami --info</tspan></text>
 
+    <!-- Staggered info rows -->
     <g class="r1">
-      <text x="38" y="100" class="mono"><tspan class="key">role      </tspan><tspan class="val">Student Â· Builder</tspan></text>
+      <text x="38" y="100" class="mono"><tspan class="key">role      </tspan><tspan class="val">Student &#183; Builder</tspan></text>
     </g>
     <g class="r2">
       <text x="38" y="123" class="mono"><tspan class="key">focus     </tspan><tspan class="val">AI tools, automation &amp; interactive web apps</tspan></text>
@@ -333,7 +347,7 @@
       <text x="38" y="146" class="mono"><tspan class="key">approach  </tspan><tspan class="val">Learning by shipping real projects</tspan></text>
     </g>
     <g class="r4">
-      <circle cx="124" cy="164" r="3.5" fill="#1A7F37" class="dot"/>
+      <circle cx="124" cy="164" r="3.5" fill="#3FB950" class="dot"/>
       <text x="38" y="169" class="mono"><tspan class="key">status    </tspan></text>
       <text x="136" y="169" class="mono val">Open to collaborating &amp; learning</text>
     </g>
@@ -359,11 +373,11 @@
         </g>
          
         <g transform="translate(900, 0)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none" viewBox="0 0 256 256"><rect width="256" height="256" fill="#F4F2ED" rx="60"/><path fill="url(#paint0_linear_2_56)" d="M127.279 29C76.5066 29 79.6772 51.018 79.6772 51.018L79.7338 73.8284H128.185V80.6772H60.4893C60.4893 80.6772 28 76.9926 28 128.222C28 179.452 56.3573 177.636 56.3573 177.636H73.2812V153.863C73.2812 153.863 72.369 125.506 101.186 125.506H149.24C149.24 125.506 176.239 125.942 176.239 99.4123V55.5461C176.239 55.5461 180.338 29 127.279 29ZM100.563 44.339C105.384 44.339 109.28 48.2351 109.28 53.0556C109.28 57.8761 105.384 61.7723 100.563 61.7723C95.7426 61.7723 91.8465 57.8761 91.8465 53.0556C91.8465 48.2351 95.7426 44.339 100.563 44.339Z"/><path fill="url(#paint1_linear_2_56)" d="M128.721 227.958C179.493 227.958 176.323 205.941 176.323 205.941L176.266 183.13H127.815V176.281H195.511C195.511 176.281 228 179.966 228 128.736C228 77.5062 199.643 79.323 199.643 79.323H182.719V103.096C182.719 103.096 183.631 131.453 154.814 131.453H106.76C106.76 131.453 79.7607 131.016 79.7607 157.546V201.412C79.7607 201.412 75.6615 227.958 128.721 227.958ZM155.437 212.619C150.616 212.619 146.72 208.723 146.72 203.903C146.72 199.082 150.616 195.186 155.437 195.186C160.257 195.186 164.154 199.082 164.154 203.903C164.154 208.723 160.257 212.619 155.437 212.619Z"/><defs><linearGradient id="paint0_linear_2_56" x1="47.22" x2="146.333" y1="46.896" y2="145.02" gradientUnits="userSpaceOnUse"><stop stop-color="#387EB8"/><stop offset="1" stop-color="#366994"/></linearGradient><linearGradient id="paint1_linear_2_56" x1="108.056" x2="214.492" y1="109.905" y2="210.522" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE052"/><stop offset="1" stop-color="#FFC331"/></linearGradient></defs></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none" viewBox="0 0 256 256"><rect width="256" height="256" fill="#242938" rx="60"/><path fill="url(#paint0_linear_2_47)" d="M127.279 29C76.5066 29 79.6772 51.018 79.6772 51.018L79.7338 73.8284H128.185V80.6772H60.4893C60.4893 80.6772 28 76.9926 28 128.222C28 179.452 56.3573 177.636 56.3573 177.636H73.2812V153.863C73.2812 153.863 72.369 125.506 101.186 125.506H149.24C149.24 125.506 176.239 125.942 176.239 99.4123V55.5461C176.239 55.5461 180.338 29 127.279 29ZM100.563 44.339C105.384 44.339 109.28 48.2351 109.28 53.0556C109.28 57.8761 105.384 61.7723 100.563 61.7723C95.7426 61.7723 91.8465 57.8761 91.8465 53.0556C91.8465 48.2351 95.7426 44.339 100.563 44.339Z"/><path fill="url(#paint1_linear_2_47)" d="M128.721 227.958C179.493 227.958 176.323 205.941 176.323 205.941L176.266 183.13H127.815V176.281H195.511C195.511 176.281 228 179.966 228 128.736C228 77.5062 199.643 79.323 199.643 79.323H182.719V103.096C182.719 103.096 183.631 131.453 154.814 131.453H106.76C106.76 131.453 79.7607 131.016 79.7607 157.546V201.412C79.7607 201.412 75.6615 227.958 128.721 227.958ZM155.437 212.619C150.616 212.619 146.72 208.723 146.72 203.903C146.72 199.082 150.616 195.186 155.437 195.186C160.257 195.186 164.154 199.082 164.154 203.903C164.154 208.723 160.257 212.619 155.437 212.619Z"/><defs><linearGradient id="paint0_linear_2_47" x1="47.22" x2="146.333" y1="46.896" y2="145.02" gradientUnits="userSpaceOnUse"><stop stop-color="#387EB8"/><stop offset="1" stop-color="#366994"/></linearGradient><linearGradient id="paint1_linear_2_47" x1="108.056" x2="214.492" y1="109.905" y2="210.522" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE052"/><stop offset="1" stop-color="#FFC331"/></linearGradient></defs></svg>
         </g>
          
         <g transform="translate(1200, 0)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none" viewBox="0 0 256 256"><rect width="256" height="256" fill="#F4F2EE" rx="60"/><path fill="#41B883" d="M182 50H218L128 205.25L38 50H73.55H106.85L128 86L148.7 50H182Z"/><path fill="#41B883" d="M38 50L128 205.25L218 50H182L128 143.15L73.55 50H38Z"/><path fill="#35495E" d="M73.55 50L128 143.6L182 50H148.7L128 86L106.85 50H73.55Z"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none" viewBox="0 0 256 256"><rect width="256" height="256" fill="#242938" rx="60"/><path fill="#41B883" d="M182 50H218L128 205.25L38 50H73.55H106.85L128 86L148.7 50H182Z"/><path fill="#41B883" d="M38 50L128 205.25L218 50H182L128 143.15L73.55 50H38Z"/><path fill="#fff" d="M73.55 50L128 143.6L182 50H148.7L128 86L106.85 50H73.55Z"/></svg>
         </g>
          
         <g transform="translate(1500, 0)">
@@ -371,7 +385,7 @@
         </g>
          
         <g transform="translate(1800, 0)">
-          <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none" viewBox="0 0 256 256"><rect width="256" height="256" fill="#F4F2ED" rx="60"/><path fill="#000" d="M49.158 100.246H77.566C85.904 100.316 91.946 102.72 95.692 107.454C99.438 112.188 100.674 118.654 99.402 126.852C98.908 130.598 97.812 134.272 96.116 137.876C94.49 141.48 92.23 144.73 89.332 147.628C85.798 151.302 82.018 153.634 77.99 154.624C73.962 155.614 69.792 156.108 65.482 156.108H52.762L48.734 176.248H34L49.158 100.246V100.246ZM61.56 112.33L55.2 144.13C55.624 144.2 56.048 144.236 56.472 144.236C56.966 144.236 57.462 144.236 57.956 144.236C64.74 144.306 70.394 143.636 74.916 142.222C79.438 140.738 82.478 135.58 84.032 126.746C85.304 119.326 84.032 115.05 80.216 113.92C76.47 112.79 71.772 112.26 66.118 112.33C65.27 112.4 64.458 112.436 63.68 112.436C62.974 112.436 62.232 112.436 61.454 112.436L61.56 112.33"/><path fill="#000" d="M116.186 80H130.814L126.68 100.246H139.824C147.032 100.388 152.402 101.872 155.936 104.698C159.54 107.524 160.6 112.896 159.116 120.81L152.014 156.108H137.174L143.958 122.4C144.664 118.866 144.452 116.358 143.322 114.874C142.192 113.39 139.754 112.648 136.008 112.648L124.242 112.542L115.55 156.108H100.922L116.186 80Z"/><path fill="#000" d="M174.824 100.246H203.232C211.57 100.316 217.612 102.72 221.358 107.454C225.104 112.188 226.34 118.654 225.068 126.852C224.574 130.598 223.478 134.272 221.782 137.876C220.156 141.48 217.896 144.73 214.998 147.628C211.464 151.302 207.684 153.634 203.656 154.624C199.628 155.614 195.458 156.108 191.148 156.108H178.428L174.4 176.248H159.666L174.824 100.246V100.246ZM187.226 112.33L180.866 144.13C181.29 144.2 181.714 144.236 182.138 144.236C182.632 144.236 183.128 144.236 183.622 144.236C190.406 144.306 196.06 143.636 200.582 142.222C205.104 140.738 208.144 135.58 209.698 126.746C210.97 119.326 209.698 115.05 205.882 113.92C202.136 112.79 197.438 112.26 191.784 112.33C190.936 112.4 190.124 112.436 189.346 112.436C188.64 112.436 187.898 112.436 187.12 112.436L187.226 112.33"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none" viewBox="0 0 256 256"><rect width="256" height="256" fill="#242938" rx="60"/><path fill="#fff" d="M49.158 100.246H77.566C85.904 100.316 91.946 102.72 95.692 107.454C99.438 112.188 100.674 118.654 99.402 126.852C98.908 130.598 97.812 134.272 96.116 137.876C94.49 141.48 92.23 144.73 89.332 147.628C85.798 151.302 82.018 153.634 77.99 154.624C73.962 155.614 69.792 156.108 65.482 156.108H52.762L48.734 176.248H34L49.158 100.246V100.246ZM61.56 112.33L55.2 144.13C55.624 144.2 56.048 144.236 56.472 144.236C56.966 144.236 57.462 144.236 57.956 144.236C64.74 144.306 70.394 143.636 74.916 142.222C79.438 140.738 82.478 135.58 84.032 126.746C85.304 119.326 84.032 115.05 80.216 113.92C76.47 112.79 71.772 112.26 66.118 112.33C65.27 112.4 64.458 112.436 63.68 112.436C62.974 112.436 62.232 112.436 61.454 112.436L61.56 112.33"/><path fill="#fff" d="M116.186 80H130.814L126.68 100.246H139.824C147.032 100.388 152.402 101.872 155.936 104.698C159.54 107.524 160.6 112.896 159.116 120.81L152.014 156.108H137.174L143.958 122.4C144.664 118.866 144.452 116.358 143.322 114.874C142.192 113.39 139.754 112.648 136.008 112.648L124.242 112.542L115.55 156.108H100.922L116.186 80Z"/><path fill="#fff" d="M174.824 100.246H203.232C211.57 100.316 217.612 102.72 221.358 107.454C225.104 112.188 226.34 118.654 225.068 126.852C224.574 130.598 223.478 134.272 221.782 137.876C220.156 141.48 217.896 144.73 214.998 147.628C211.464 151.302 207.684 153.634 203.656 154.624C199.628 155.614 195.458 156.108 191.148 156.108H178.428L174.4 176.248H159.666L174.824 100.246V100.246ZM187.226 112.33L180.866 144.13C181.29 144.2 181.714 144.236 182.138 144.236C182.632 144.236 183.128 144.236 183.622 144.236C190.406 144.306 196.06 143.636 200.582 142.222C205.104 140.738 208.144 135.58 209.698 126.746C210.97 119.326 209.698 115.05 205.882 113.92C202.136 112.79 197.438 112.26 191.784 112.33C190.936 112.4 190.124 112.436 189.346 112.436C188.64 112.436 187.898 112.436 187.12 112.436L187.226 112.33"/></svg>
         </g>
         
   </g></svg>

@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-sync-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-sync-light.svg" />
-    <img src="./assets/profile-sync-dark.svg" alt="Carl Aviso" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-v2-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-v2-light.svg" />
+    <img src="./assets/profile-v2-dark.svg" alt="Carl Aviso" width="100%" />
   </picture>
 </div>
 

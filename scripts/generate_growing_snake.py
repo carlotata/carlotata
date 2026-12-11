@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import re
 import sys
@@ -164,12 +165,13 @@ def generate_svg(grid, path, eaten_at, theme: str) -> str:
     def step_pct(step_idx: int) -> float:
         return (step_idx / total_steps) * active_pct
 
-    # Track snake length at every step (starts at 1, grows +1 per eaten square, cap 24)
-    max_len = 24
+    # Logarithmic growth formula: L(n) = 1 + floor(4.5 * ln(1 + n / 3))
+    # Starts at 1 segment, grows snappily early, tapers smoothly (max ~22 at 365 days)
     eaten_steps = sorted(eaten_at.values())
     unlock_step = [0]  # segment 0 (head) unlocked at step 0
-    for s in eaten_steps:
-        if len(unlock_step) < max_len:
+    for eaten_count, s in enumerate(eaten_steps, start=1):
+        target_len = 1 + math.floor(4.5 * math.log(1.0 + eaten_count / 3.0))
+        while len(unlock_step) < target_len:
             unlock_step.append(max(1, s))
     num_segments = len(unlock_step)
 

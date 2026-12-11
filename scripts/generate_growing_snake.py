@@ -159,6 +159,10 @@ def generate_svg(grid, path, eaten_at, theme: str) -> str:
     total_steps = max(len(path), 2)
     # ~0.11s per step, clamped between 8s and 32s for smooth viewing
     duration = max(8.0, min(32.0, total_steps * 0.11))
+    active_pct = 96.0
+
+    def step_pct(step_idx: int) -> float:
+        return (step_idx / total_steps) * active_pct
 
     # Track snake length at every step (starts at 1, grows +1 per eaten square, cap 24)
     max_len = 24
@@ -166,51 +170,51 @@ def generate_svg(grid, path, eaten_at, theme: str) -> str:
     unlock_step = [0]  # segment 0 (head) unlocked at step 0
     for s in eaten_steps:
         if len(unlock_step) < max_len:
-            unlock_step.append(s)
+            unlock_step.append(max(1, s))
     num_segments = len(unlock_step)
 
     css_lines = []
 
-    # Cell eaten animations
+    # Cell eaten animations locked to exact head arrival frame with steps(1, end)
     for (cx, cy), estep in eaten_at.items():
-        pct = (estep / total_steps) * 100.0
-        pct_after = min(99.5, pct + 0.15)
+        pct = step_pct(estep)
+        orig_fill = pal["levels"][grid[cx][cy]]
         css_lines.append(
-            f".c-{cx}-{cy} {{ animation: e-{cx}-{cy} {duration:.2f}s linear infinite; }}\n"
+            f".c-{cx}-{cy} {{ animation: e-{cx}-{cy} {duration:.2f}s steps(1, end) infinite; }}\n"
             f"@keyframes e-{cx}-{cy} {{"
-            f"0%, {pct:.2f}% {{ fill: {pal['levels'][grid[cx][cy]]}; }}"
-            f"{pct_after:.2f}%, 98% {{ fill: {pal['empty']}; }}"
-            f"100% {{ fill: {pal['levels'][grid[cx][cy]]}; }}"
+            f"0% {{ fill: {orig_fill}; }}"
+            f"{pct:.4f}% {{ fill: {pal['empty']}; }}"
+            f"98%, 100% {{ fill: {orig_fill}; }}"
             f"}}"
         )
 
-    # Sample keyframes cleanly (every step if <= 180 steps, otherwise stride)
-    stride = 1 if total_steps <= 180 else max(1, total_steps // 160)
-    sample_indices = list(range(0, total_steps, stride))
-    if sample_indices[-1] != total_steps - 1:
-        sample_indices.append(total_steps - 1)
-
+    # Always emit every step (stride = 1) so segments never teleport, skip corners, or detach
     for seg in range(num_segments):
         u_step = unlock_step[seg]
         frames = []
-        for idx in sample_indices:
-            pct = (idx / total_steps) * 100.0
-            if idx < u_step:
-                px, py = path[u_step]
-                op = 0
-            else:
-                trail_idx = max(0, idx - seg)
-                px, py = path[trail_idx]
-                op = 1
+        if u_step > 0:
+            upx, upy = path[max(0, u_step - seg)]
+            utx = pad + upx * step_px
+            uty = pad + upy * step_px
+            frames.append(f"0% {{ transform: translate({utx}px,{uty}px); opacity: 0; }}")
+
+        for idx in range(u_step, total_steps):
+            pct = step_pct(idx)
+            trail_idx = max(0, idx - seg)
+            px, py = path[trail_idx]
             tx = pad + px * step_px
             ty = pad + py * step_px
-            frames.append(f"{pct:.2f}% {{ transform: translate({tx}px, {ty}px); opacity: {op}; }}")
-        # Hold briefly at end then reset
+            if idx == u_step:
+                frames.append(f"{pct:.4f}% {{ transform: translate({tx}px,{ty}px); opacity: 1; }}")
+            else:
+                frames.append(f"{pct:.4f}% {{ transform: translate({tx}px,{ty}px); }}")
+
+        # Hold final pose briefly at 96%, then hide cleanly at 98%..100%
         last_px, last_py = path[max(0, total_steps - 1 - seg)]
         ltx = pad + last_px * step_px
         lty = pad + last_py * step_px
-        frames.append(f"98% {{ transform: translate({ltx}px, {lty}px); opacity: 1; }}")
-        frames.append(f"100% {{ transform: translate({ltx}px, {lty}px); opacity: 0; }}")
+        frames.append(f"96% {{ transform: translate({ltx}px,{lty}px); opacity: 1; }}")
+        frames.append(f"98%, 100% {{ transform: translate({ltx}px,{lty}px); opacity: 0; }}")
         css_lines.append(
             f".s-{seg} {{ animation: m-{seg} {duration:.2f}s steps(1, end) infinite; }}\n"
             f"@keyframes m-{seg} {{ {' '.join(frames)} }}"

@@ -29,67 +29,67 @@
       50.01%, 100% { opacity: 0; }
     }
 
-    /* Command 1: whoami --info (0.0s..2.05s) */
-    .g-c1 { animation: hide1 0.01s linear 2.05s forwards; }
+    /* Command 1: whoami --info (0.0s..2.45s, finishes typing at 0.96s) */
+    .g-c1 { animation: hide1 0.01s linear 2.45s forwards; }
     @keyframes hide1 { to { opacity: 0; } }
-    .m-c1 { animation: typeC1 2.0s steps(13, end) 0s forwards; }
+    .m-c1 { animation: typeC1 2.4s steps(13, end) 0s forwards; }
     @keyframes typeC1 {
       0%   { width: 0px; }
-      50%  { width: 220px; }
-      75%  { width: 220px; }
+      40%  { width: 220px; }
+      80%  { width: 220px; }
       100% { width: 0px; }
     }
-    .k-c1 { animation: caretC1 2.0s linear 0s forwards; }
+    .k-c1 { animation: caretC1 2.4s linear 0s forwards; }
     @keyframes caretC1 {
       0%   { transform: translateX(171px); }
-      50%  { transform: translateX(392px); }
-      75%  { transform: translateX(392px); }
+      40%  { transform: translateX(392px); }
+      80%  { transform: translateX(392px); }
       100% { transform: translateX(171px); }
     }
 
-    /* Command 2: whoami --stack (2.1s..4.15s) */
-    .g-c2 { opacity: 0; animation: show2 0.01s linear 2.1s forwards, hide2 0.01s linear 4.15s forwards; }
+    /* Command 2: whoami --stack (2.50s..4.95s, finishes typing at 3.46s) */
+    .g-c2 { opacity: 0; animation: show2 0.01s linear 2.50s forwards, hide2 0.01s linear 4.95s forwards; }
     @keyframes show2 { to { opacity: 1; } }
     @keyframes hide2 { to { opacity: 0; } }
-    .m-c2 { animation: typeC2 2.0s steps(14, end) 2.1s forwards; }
+    .m-c2 { animation: typeC2 2.4s steps(14, end) 2.50s forwards; }
     @keyframes typeC2 {
       0%   { width: 0px; }
-      50%  { width: 238px; }
-      75%  { width: 238px; }
+      40%  { width: 238px; }
+      80%  { width: 238px; }
       100% { width: 0px; }
     }
-    .k-c2 { animation: caretC2 2.0s linear 2.1s forwards; }
+    .k-c2 { animation: caretC2 2.4s linear 2.50s forwards; }
     @keyframes caretC2 {
       0%   { transform: translateX(162px); }
-      50%  { transform: translateX(401px); }
-      75%  { transform: translateX(401px); }
+      40%  { transform: translateX(401px); }
+      80%  { transform: translateX(401px); }
       100% { transform: translateX(162px); }
     }
 
-    /* Command 3: whoami --contrib (4.2s..6.25s) */
-    .g-c3 { opacity: 0; animation: show3 0.01s linear 4.2s forwards, hide3 0.01s linear 6.25s forwards; }
+    /* Command 3: whoami --contrib (5.00s..7.45s, finishes typing at 5.96s) */
+    .g-c3 { opacity: 0; animation: show3 0.01s linear 5.00s forwards, hide3 0.01s linear 7.45s forwards; }
     @keyframes show3 { to { opacity: 1; } }
     @keyframes hide3 { to { opacity: 0; } }
-    .m-c3 { animation: typeC3 2.0s steps(16, end) 4.2s forwards; }
+    .m-c3 { animation: typeC3 2.4s steps(16, end) 5.00s forwards; }
     @keyframes typeC3 {
       0%   { width: 0px; }
-      50%  { width: 272px; }
-      75%  { width: 272px; }
+      40%  { width: 272px; }
+      80%  { width: 272px; }
       100% { width: 0px; }
     }
-    .k-c3 { animation: caretC3 2.0s linear 4.2s forwards; }
+    .k-c3 { animation: caretC3 2.4s linear 5.00s forwards; }
     @keyframes caretC3 {
       0%   { transform: translateX(145px); }
-      50%  { transform: translateX(418px); }
-      75%  { transform: translateX(418px); }
+      40%  { transform: translateX(418px); }
+      80%  { transform: translateX(418px); }
       100% { transform: translateX(145px); }
     }
 
-    /* Final infinite loop starting at 6.35s: Carl Aviso and Student · Builder */
-    .g-loop { opacity: 0; animation: showLoop 0.01s linear 6.35s forwards; }
+    /* Final infinite loop starting at 7.55s: Carl Aviso and Student · Builder */
+    .g-loop { opacity: 0; animation: showLoop 0.01s linear 7.55s forwards; }
     @keyframes showLoop { to { opacity: 1; } }
 
-    .m-l1 { animation: typeL1 7s steps(10, end) 6.35s infinite; }
+    .m-l1 { animation: typeL1 7s steps(10, end) 7.55s infinite; }
     @keyframes typeL1 {
       0%        { width: 0px; }
       18%       { width: 192px; }
@@ -97,7 +97,7 @@
       48%, 100% { width: 0px; }
     }
 
-    .m-l2 { animation: typeL2 7s steps(17, end) 6.35s infinite; }
+    .m-l2 { animation: typeL2 7s steps(17, end) 7.55s infinite; }
     @keyframes typeL2 {
       0%, 50%   { width: 0px; }
       72%       { width: 326.4px; }
@@ -105,7 +105,7 @@
       98%, 100% { width: 0px; }
     }
 
-    .k-loop { animation: caretLoop 7s linear 6.35s infinite; }
+    .k-loop { animation: caretLoop 7s linear 7.55s infinite; }
     @keyframes caretLoop {
       0%   { transform: translateX(184px); }
       18%  { transform: translateX(378px); }

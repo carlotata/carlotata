@@ -28,7 +28,7 @@ jobs:
         run: |
           python3 - << 'EOF'
           import re, pathlib
-          css = ".snk-pop{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(0.95) translateY(8px);animation:snkPop 0.48s cubic-bezier(0.34,1.56,0.64,1) 5.35s forwards}@keyframes snkPop{0%{opacity:0;transform:scale(0.95) translateY(8px)}100%{opacity:1;transform:scale(1) translateY(0)}}"
+          css = ".snk-pop{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(0.95) translateY(8px);animation:snkPop 0.48s cubic-bezier(0.34,1.56,0.64,1) 6.45s both}@keyframes snkPop{0%{opacity:0;transform:scale(0.95) translateY(8px)}100%{opacity:1;transform:scale(1) translateY(0)}}"
           for p in pathlib.Path("dist").glob("*.svg"):
               s = p.read_text(encoding="utf-8")
               s = s.replace("<style>", f"<style>{css}", 1)

@@ -59,7 +59,7 @@
       100%  { transform: translateX(155px); }
     }
 
-    /* Phase 2 (Infinite loop starting at 2.4s): Carl Aviso <-> Student · Builder */
+    /* Phase 2 (Infinite loop starting at 2.4s): Carl Aviso and Student · Builder */
     .loop-group {
       opacity: 0;
       animation: showLoop 0.01s linear 2.4s forwards;
@@ -96,7 +96,7 @@
     }
   </style>
 
-  <!-- One-shot intro: whoami --info -->
+  <!-- One-shot intro: whoami info -->
   <g class="intro-group">
     <g clip-path="url(#clipIntro)">
       <text x="155" y="42" class="cmd-txt">whoami --info</text>
@@ -106,7 +106,7 @@
     </g>
   </g>
 
-  <!-- Infinite loop: Carl Aviso <-> Student · Builder -->
+  <!-- Infinite loop: Carl Aviso and Student · Builder -->
   <g class="loop-group">
     <g clip-path="url(#clip1)">
       <text x="184" y="43" class="txt">Carl Aviso</text>

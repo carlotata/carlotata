@@ -57,7 +57,7 @@
     @keyframes typeC2  { from { width: 0px; } to { width: 146px; } }
     @keyframes caretC2 { from { transform: translateX(28px); } to { transform: translateX(175px); } }
 
-    .g-c3 { opacity: 0; animation: clearIntro 1.10s steps(16, end) 5.00s forwards; }
+    .g-c3 { opacity: 0; animation: clearIntro 1.10s steps(1, end) 5.00s forwards; }
     .m-c3 { animation: typeC3 1.0s steps(16, end) 5.00s forwards; }
     .k-c3 { animation: caretC3 1.0s steps(16, end) 5.00s forwards; }
     @keyframes clearIntro { 0% { opacity: 1; } 100% { opacity: 0; } }

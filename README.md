@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/chatbox-v5-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/chatbox-v5-light.svg" />
-    <img src="./assets/chatbox-v5-dark.svg" alt="Carl Aviso" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/chatbox-v6-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/chatbox-v6-light.svg" />
+    <img src="./assets/chatbox-v6-dark.svg" alt="Carl Aviso" />
   </picture>
 </div>
 
@@ -10,9 +10,9 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-pop.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-pop-light.svg" />
-    <img src="./assets/terminal-pop.svg" alt="About Carl Aviso" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-v2.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-v2-light.svg" />
+    <img src="./assets/terminal-v2.svg" alt="About Carl Aviso" width="100%" />
   </picture>
 </div>
 
@@ -20,9 +20,9 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-pop.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-pop-light.svg" />
-    <img src="./assets/stack-pop.svg" alt="Tech Stack" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-v2.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-v2-light.svg" />
+    <img src="./assets/stack-v2.svg" alt="Tech Stack" />
   </picture>
 </div>
 

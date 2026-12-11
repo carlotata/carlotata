@@ -2,27 +2,42 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-    <img alt="Carl Aviso — Software Developer" src="./assets/banner-dark.svg" width="100%" />
+    <img alt="SYS://CARLOTATA — Carl Aviso" src="./assets/banner-dark.svg" width="100%" />
   </picture>
 </p>
 
-<p align="center">
-  Building practical AI tools, full-stack web apps, and real-time interactive experiences.
+<h2>Hello, World! I'm Carl Aviso 🤖</h2>
+
+_Software Developer building AI tools, automation pipelines, and interactive web applications._  
+_Exploring practical LLMs, computer vision, and real-time systems._
+
+<p align="left">
+  <a href="https://github.com/carlotata?tab=followers">
+    <img src="https://img.shields.io/github/followers/carlotata?style=flat-square&color=18181b&labelColor=09090b&logo=github&logoColor=e4e4e7" alt="GitHub Followers" />
+  </a>
+  <a href="https://github.com/carlotata/Portfolio">
+    <img src="https://img.shields.io/badge/Portfolio-18181b?style=flat-square&logo=vercel&logoColor=e4e4e7" alt="Portfolio" />
+  </a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/carlotata/Portfolio">Portfolio</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/carlotata?tab=repositories">Repositories</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/carlotata">GitHub</a>
-</p>
+```javascript
+const carlotata = {
+  name: "Carl Aviso",
+  role: "Full-Stack & AI Developer",
+  code: ["TypeScript", "JavaScript", "Python", "Vue.js", "Node.js", "C#", "PHP"],
+  focus: ["AI Assistants", "Media Automation", "Computer Vision / Liveness", "Web Apps"],
+  pinned: [
+    "carlotata/AIssistant",
+    "carlotata/photo_story_automate",
+    "johnpaulpatigas/liveness",
+    "LourdenB15/attendance-app"
+  ]
+};
+```
 
----
+### Active Modules
 
-### Featured Projects
-
-| Project | Description | Stack |
+| Module | Description | Stack |
 | :--- | :--- | :--- |
 | **[AIssistant](https://github.com/carlotata/AIssistant)** | Context-aware AI assistant built for everyday workflows | `TypeScript` |
 | **[photo_story_automate](https://github.com/carlotata/photo_story_automate)** | Automated photo-to-story media pipeline with transitions, subtitles, and SFX | `Python` |
@@ -42,11 +57,11 @@
 </p>
 
 <details>
-<summary><strong>More Projects &amp; Experiments</strong></summary>
+<summary><strong>More Repositories</strong></summary>
 
 <br />
 
-| Project | Description | Category |
+| Repository | Description | Category |
 | :--- | :--- | :--- |
 | **[cinevault](https://github.com/carlotata/cinevault)** | Movie discovery web app | `Vue` |
 | **[Portfolio](https://github.com/carlotata/Portfolio)** | Personal developer portfolio | `TypeScript` |
@@ -56,5 +71,22 @@
 | **[christening-inv](https://github.com/carlotata/christening-inv)** | Digital event invitation | `Web` |
 | **[Underwaterlive](https://github.com/carlotata/Underwaterlive)** | Custom TikTok Live plugin | `Fork` |
 | **[andrej-karpathy-skills](https://github.com/carlotata/andrej-karpathy-skills)** | LLM coding workflow guidelines | `Fork` |
+
+</details>
+
+<details>
+<summary><strong>ASCII Art</strong></summary>
+
+```text
+          _____
+         /     \
+        |  o o  |   SYS://CARLOTATA
+        |  ___  |   UNIT: CARL AVISO
+        |_|___|_|   MODE: CODE // AI // AUTOMATION
+       /|       |\
+      /_|_______|_\
+          |   |
+         _|   |_
+```
 
 </details>

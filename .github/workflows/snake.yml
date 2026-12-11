@@ -24,6 +24,19 @@ jobs:
             dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=%230969da
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%2358a6ff
 
+      - name: Add sequential spring pop-in animation to snake SVGs
+        run: |
+          python3 - << 'EOF'
+          import re, pathlib
+          css = ".snk-pop{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(0.95) translateY(8px);animation:snkPop 0.48s cubic-bezier(0.34,1.56,0.64,1) 6.45s both}@keyframes snkPop{0%{opacity:0;transform:scale(0.95) translateY(8px)}100%{opacity:1;transform:scale(1) translateY(0)}}"
+          for p in pathlib.Path("dist").glob("*.svg"):
+              s = p.read_text(encoding="utf-8")
+              s = s.replace("<style>", f"<style>{css}", 1)
+              s = re.sub(r"</style>", '</style><g class="snk-pop">', s, count=1)
+              s = re.sub(r"</svg>\s*$", "</g></svg>", s)
+              p.write_text(s, encoding="utf-8")
+          EOF
+
       - name: Push snake SVGs to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:

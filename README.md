@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./assets/banner.svg" alt="Carl Aviso" width="100%" />
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=34&duration=2600&pause=1200&color=F0F6FC&center=true&vCenter=true&width=520&height=64&lines=Carl+Aviso;Student+%C2%B7+Builder" alt="Carl Aviso" />
 </div>
 
 <br />

@@ -44,38 +44,20 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>🦆 <a href="https://github.com/carlotata/DuckRaceGame-TikTokLive">DuckRaceGame-TikTokLive</a></h3>
+      <h3>👁️ <a href="https://github.com/johnpaulpatigas/liveness">liveness</a></h3>
       <p>
-        <img src="https://img.shields.io/badge/HTML5-0D1117?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5" />
-        <img src="https://img.shields.io/badge/TikTok_Live-0D1117?style=flat-square&logo=tiktok&logoColor=FFFFFF" alt="TikTok Live" />
+        <img src="https://img.shields.io/badge/JavaScript-0D1117?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+        <img src="https://img.shields.io/badge/Vision-7C3AED?style=flat-square&labelColor=0D1117" alt="Vision" />
       </p>
-      <sub>Interactive duck racing game for TikTok Live.</sub>
+      <sub>Real-time browser liveness detection module.</sub>
     </td>
     <td width="50%" valign="top">
-      <h3>⚔️ <a href="https://github.com/carlotata/GirlsvsBoys-TikTokLive">GirlsvsBoys-TikTokLive</a></h3>
+      <h3>📋 <a href="https://github.com/LourdenB15/attendance-app">attendance-app</a></h3>
       <p>
-        <img src="https://img.shields.io/badge/HTML5-0D1117?style=flat-square&logo=html5&logoColor=E34F26" alt="HTML5" />
-        <img src="https://img.shields.io/badge/TikTok_Live-0D1117?style=flat-square&logo=tiktok&logoColor=FFFFFF" alt="TikTok Live" />
+        <img src="https://img.shields.io/badge/Web_App-0D1117?style=flat-square&logo=googlechrome&logoColor=00E5FF" alt="Web App" />
+        <img src="https://img.shields.io/badge/Collab-00E676?style=flat-square&labelColor=0D1117" alt="Collab" />
       </p>
-      <sub>Real-time team battle game for TikTok Live.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🎬 <a href="https://github.com/carlotata/cinevault">cinevault</a></h3>
-      <p>
-        <img src="https://img.shields.io/badge/Vue.js-0D1117?style=flat-square&logo=vuedotjs&logoColor=4FC08D" alt="Vue.js" />
-        <img src="https://img.shields.io/badge/Web_App-7C3AED?style=flat-square&labelColor=0D1117" alt="Web App" />
-      </p>
-      <sub>Sleek movie discovery web app in Vue.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🌐 <a href="https://github.com/carlotata/Portfolio">Portfolio</a></h3>
-      <p>
-        <img src="https://img.shields.io/badge/TypeScript-0D1117?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
-        <img src="https://img.shields.io/badge/Web-00E5FF?style=flat-square&labelColor=0D1117" alt="Web" />
-      </p>
-      <sub>Personal developer portfolio interface.</sub>
+      <sub>Collaborative attendance tracking application.</sub>
     </td>
   </tr>
 </table>
@@ -83,20 +65,23 @@
 <br />
 
 <details>
-  <summary><code>[+] SYS::WEB_APPS &amp; UTILITIES (3)</code></summary>
+  <summary><code>[+] SYS::LIVE_GAMES &amp; EXPERIMENTS (4)</code></summary>
   <br />
 
-  - [**ExcRate**](https://github.com/carlotata/ExcRate) `HTML` — Real-time currency exchange rate tool
-  - [**christening-inv**](https://github.com/carlotata/christening-inv) `HTML` — Digital event invitation webpage
-  - [**liveness**](https://github.com/carlotata/liveness) `JavaScript` `Fork` — Browser liveness detection experiment
+  - [**DuckRaceGame-TikTokLive**](https://github.com/carlotata/DuckRaceGame-TikTokLive) `HTML` — Interactive duck racing game for TikTok Live
+  - [**GirlsvsBoys-TikTokLive**](https://github.com/carlotata/GirlsvsBoys-TikTokLive) `HTML` — Real-time team battle game for TikTok Live
+  - [**Underwaterlive**](https://github.com/carlotata/Underwaterlive) `Fork` — Custom TikTok Live plugin (`@underwatergoeslive`)
+  - [**andrej-karpathy-skills**](https://github.com/carlotata/andrej-karpathy-skills) `Fork` — LLM coding workflow guidelines
 </details>
 
 <details>
-  <summary><code>[+] SYS::AI &amp; LIVE_EXPERIMENTS (2)</code></summary>
+  <summary><code>[+] SYS::WEB_APPS &amp; UTILITIES (4)</code></summary>
   <br />
 
-  - [**andrej-karpathy-skills**](https://github.com/carlotata/andrej-karpathy-skills) `Fork` — LLM coding workflow guidelines
-  - [**Underwaterlive**](https://github.com/carlotata/Underwaterlive) `Fork` — Custom TikTok Live plugin (`@underwatergoeslive`)
+  - [**cinevault**](https://github.com/carlotata/cinevault) `Vue` — Sleek movie discovery web app
+  - [**Portfolio**](https://github.com/carlotata/Portfolio) `TypeScript` — Personal developer portfolio interface
+  - [**ExcRate**](https://github.com/carlotata/ExcRate) `HTML` — Real-time currency exchange rate tool
+  - [**christening-inv**](https://github.com/carlotata/christening-inv) `HTML` — Digital event invitation webpage
 </details>
 
 <details>

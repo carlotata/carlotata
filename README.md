@@ -11,7 +11,7 @@
 <br />
 
 <div align="center">
-  <img src="https://skillicons.dev/icons?i=html,js,ts,py,vue,cs,php&theme=dark" alt="Tech Stack" />
+  <img src="./assets/stack-pop.svg" alt="Tech Stack" />
 </div>
 
 <br />

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero-chibi.svg" alt="Carl Aviso // Chibi Bot" width="100%" />
+<img src="./assets/hero-chibi.svg?v=2" alt="Carl Aviso // Chibi Bot" width="100%" />
 
 <br />
 

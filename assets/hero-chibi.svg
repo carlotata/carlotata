@@ -35,7 +35,7 @@
       100% { transform: translateX(95px); opacity: 1; }
     }
 
-    /* Cute chibi hop & chomp bounce */
+    /* Cute chibi hop and chomp bounce */
     .chibi-y { animation: hopY 0.45s ease-in-out infinite; }
     @keyframes hopY {
       0%, 100% { transform: translateY(0px); }
